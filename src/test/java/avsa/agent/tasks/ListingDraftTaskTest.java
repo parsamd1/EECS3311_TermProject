@@ -106,6 +106,13 @@ class ListingDraftTaskTest {
     }
 
     @Test
+    void theAiIsAskedForATitleThatFitsEveryMarketplace() {
+        llm.thenRespond(draft("Minor scratch on the rear door.", ""));
+        generate();
+        assertTrue(llm.received().get(0).system().contains("title to 60 characters or fewer"));
+    }
+
+    @Test
     void thePromptCarriesTheFactsAndWhatMustBeDisclosedButNoVin() {
         llm.thenRespond(draft("Minor scratch on the rear door.", ""));
         generate();

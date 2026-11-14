@@ -96,6 +96,27 @@ class GuidedWorkflowTest {
     }
 
     @Test
+    void aTitleTooLongForKijijiIsNotReportedAsFormattedForKijiji() {
+        AgentController c = controller();
+        llm.thenRespond("{\"steps\": [\"RECOMMEND_PRICE\", \"GENERATE_LISTING\", \"EXPORT_LISTING\"], "
+                + "\"strategy\": \"QUICK_SALE\", \"platforms\": [\"KIJIJI\"], \"liveSearch\": false}")
+                .thenFail().thenFail()    // the comparable review falls back after a retry
+                .thenFail().thenFail()    // so does the price explanation
+                .thenRespond("{\"title\": \"2022 Mazda CX-5 GS AWD SUV, 49,000 km, Automatic, Toronto ON, $22000\", "
+                        + "\"description\": \"Well kept 2022 Mazda CX-5 GS with 49,000 km, automatic, gasoline, "
+                        + "located in Toronto and ready for a new owner.\", \"highlights\": [], "
+                        + "\"conditionDisclosure\": \"Minor scratch on the rear door.\", \"seoKeywords\": []}");
+        c.runGoal("Price my car for a quick sale and write a Kijiji ad");
+        c.answerCheckpoint(CheckpointDecision.APPROVE);
+        Plan plan = c.answerCheckpoint(CheckpointDecision.APPROVE);
+
+        assertEquals("listing-draft", llm.received().get(5).purpose());
+        String summary = plan.salesPackage().orElseThrow().summary();
+        assertFalse(summary.contains("formatted for Kijiji"), summary);
+        assertTrue(summary.contains("The listing is validated. Too long for Kijiji: use Make shorter"), summary);
+    }
+
+    @Test
     void theSellerCanChangeTheStrategyRejectResumeAndCancel() {
         AgentController c = controller();
         llm.thenRespond("{\"steps\": [\"FORECAST\"], \"strategy\": null, \"platforms\": []}");

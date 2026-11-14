@@ -488,11 +488,12 @@ public final class AgentController {
                         .append("), walk away below ").append(cad(price.walkAwayFloor())).append('.');
             }
             if (listed) {
-                summary.append(" The listing is validated");
-                summary.append(exports.isEmpty() ? "." : " and formatted for " + String.join(", ", exports.stream()
-                        .map(e -> e.profile().platform().displayName()).toList()) + ".");
+                List<String> fits = exports.stream().filter(ExportedListing::withinLimits)
+                        .map(e -> e.profile().platform().displayName()).toList();
                 List<String> tooLong = exports.stream().filter(e -> !e.withinLimits())
                         .map(e -> e.profile().platform().displayName()).toList();
+                summary.append(" The listing is validated");
+                summary.append(fits.isEmpty() ? "." : " and formatted for " + String.join(", ", fits) + ".");
                 if (!tooLong.isEmpty()) {
                     summary.append(" Too long for ").append(String.join(", ", tooLong))
                             .append(": use Make shorter in the Listing tab, then export again.");

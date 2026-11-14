@@ -132,7 +132,8 @@ public final class PromptComposer {
             in "Must disclose" in plain words, including its type and location. Do not use these claims: \
             flawless, no issues, no problems, perfect condition, mint condition, like new; and do not claim the \
             vehicle is accident-free unless the facts say the accident history is confirmed clean. State the year, \
-            make and model in the title, and the exact odometer reading in the description. Write the price only \
+            make and model in the title, and keep the title to 60 characters or fewer so it fits every \
+            marketplace. State the exact odometer reading in the description. Write the price only \
             as the exact asking price given, or not at all. The description must be between 100 and 4000 \
             characters.
 
