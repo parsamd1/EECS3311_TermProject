@@ -76,8 +76,11 @@ public final class BuyerSimulator {
         AiResult<BuyerTurn> result = ai.run(new BuyerTurnTask(session.persona(), facts, listingText(session.listing()),
                 memory.window(session.id()), opening, maxOffer(session), previous));
         if (result.usedFallback() || result.value() == null) {
+            // No buyer is invented in its place, so the generic "a fallback was used" note does not apply.
             throw new IllegalStateException("The buyer simulator needs the AI, which is unavailable right now. "
-                    + String.join(" ", result.notes()));
+                    + String.join(" ", result.notes().stream()
+                            .filter(n -> !n.contains("a fallback was used"))
+                            .map(n -> n.replace("The AI is unavailable: ", "Reason: ")).toList()));
         }
         BuyerTurn b = result.value();
         ChatTurn turn = new ChatTurn(Speaker.BUYER, b.message().strip(),

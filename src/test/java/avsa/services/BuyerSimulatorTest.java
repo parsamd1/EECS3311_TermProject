@@ -115,8 +115,11 @@ class BuyerSimulatorTest {
 
     @Test
     void withoutTheAiTheSimulatorSaysItCannotRunButCoachingStillWorks() {
-        llm.alwaysFail(MockLLMClient.FailureMode.UNAVAILABLE);
-        assertThrows(IllegalStateException.class, () -> simulator.start(Persona.SERIOUS, LISTING, FACTS, FLOOR));
+        llm.alwaysFail(MockLLMClient.FailureMode.UNAVAILABLE, "No API key is set.");
+        IllegalStateException e = assertThrows(IllegalStateException.class,
+                () -> simulator.start(Persona.SERIOUS, LISTING, FACTS, FLOOR));
+        assertEquals("The buyer simulator needs the AI, which is unavailable right now. Reason: No API key is set.",
+                e.getMessage(), "no buyer is invented, so the message must not mention a fallback");
         SimulationSession s = new SimulationSession(UUID.randomUUID(), Persona.SERIOUS, 10, ASKING, FLOOR, LISTING);
         s.add(new ChatTurn(avsa.domain.Speaker.SELLER, "There is a small scratch.", null, null, CLOCK.instant()));
         CoachingReport r = simulator.end(s, FACTS);
