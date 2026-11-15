@@ -4,7 +4,7 @@ EECS3311 Software Design, Fall 2026, Section A. Course project Stage 2: AI-human
 
 Author: Parsa Majdol Hosseini. Repository: <https://github.com/parsamd1/EECS3311_TermProject>
 
-Report date: November 10, 2026. This report describes the code at the final Stage 2 commit on the `main` branch.
+Report date: November 15, 2026 (the deadline was extended from November 10). This report describes the code at the final Stage 2 commit on the `main` branch.
 
 ## Report contents
 
@@ -98,7 +98,7 @@ Video links are in Section 7, and each feature's link is repeated in its table.
 | Implemented classes/files and responsibilities | `presentation/VehicleTab` (form, defect and maintenance dialogs, inline errors); `AvsaCli` (`profile set`, `profile show`); `domain/VehicleProfile` (builder, validation, derived values), `ConditionReport` (severity score, suggested grade, grade conflict), `Defect`, `MaintenanceRecord`, `ValidationError` (blocking error or warning); `application/AgentController` (`saveProfile`); `SessionService` (create or update the session, find a saved session for the same vehicle) |
 | Key methods | `VehicleProfile.validate(today)`, `sameVehicleAs(other)`, `ageInYears`, `segment`; `ConditionReport.severityScore()`, `suggestedGrade()`, `gradeConflictsWithDefects()`; `AgentController.saveProfile(profile)`; `SessionService.findMatching(profile)` |
 | Design patterns | Facade (`AgentController`), Observer (`ProfileUpdated` triggers the auto-save) |
-| Video link/timestamp | F01 GUI clip; CLI part 1 (Section 7) |
+| Video link/timestamp | [GUI video](https://youtu.be/pHML2FoBwKk); [CLI part 1 at 0:00](https://youtu.be/yZ2xhP55pgk?t=0) |
 
 **Collaboration.** The tab builds a `VehicleProfile` and calls `validate(today)`. Blocking errors (a year outside 1980 to next year, an odometer outside 0-999,999 km) are shown inline and nothing is saved. Warnings (an invalid VIN check digit, a make/model outside the catalog, a grade better than the defects suggest) are shown after saving. If a saved session already describes the same vehicle, the seller is asked whether to open it instead. `AgentController.saveProfile` validates again, creates or updates the session and publishes `ProfileUpdated`. **Deterministic.**
 
@@ -112,7 +112,7 @@ Video links are in Section 7, and each feature's link is repeated in its table.
 | Implemented classes/files and responsibilities | `presentation/MarketTab`; `AvsaCli` (`comps search [--source seeded/live/csv]`, `comps exclude/include/pin/unpin`); `tools/MarketSearchTool` (command); `infrastructure/market/MarketSources` (builds the chosen source behind the proxy), `CachingMarketDataSource` (proxy: real source, then cache, then seeded data), `LiveSearchSource` (live search through Claude), `SeededDatasetSource`, `CsvImportSource`, `ListingCsvReader`, `ListingCache` (saved results), `ListingNormalizer`, `Gazetteer`; `services/ComparableFinder` (search, widen, rank), `OutlierFilter`, `SimilarityScorer`; `agent/tasks/ListingSearchTask`, `CompReviewTask` (AI) |
 | Key methods | `AgentController.findComparables(request, source, csvFile)`, `excludeComparable(id, excluded)`, `pinComparable(id, pinned)`; `MarketSources.forChoice(type, csv)`; `CachingMarketDataSource.search(query)`; `LiveSearchSource.search(query)`; `ComparableFinder.find(profile, request)`, `applyReview(snapshot, flags)`; `SimilarityScorer.score(...)`, `applyFlags(...)` |
 | Design patterns | Command (`MarketSearchTool`), Proxy (`CachingMarketDataSource`), Facade |
-| Video link/timestamp | F02 GUI clip (live search); CLI part 1 (Section 7) |
+| Video link/timestamp | [GUI video](https://youtu.be/mGYQSWGPy6g) (live search); [CLI part 1 at 1:36](https://youtu.be/yZ2xhP55pgk?t=96) |
 
 **Collaboration.** The facade runs the `market_search` tool. The tool asks `MarketSources` for the seller's choice of source (seeded, CSV or live), always wrapped in the caching proxy, and builds a `ComparableFinder` for it. For live search, `LiveSearchSource` runs `ListingSearchTask`: Claude uses web search and fetch on AutoTrader.ca, Kijiji and CarGurus and returns listings as JSON; the code keeps only listings whose page URL appears in the search or fetch results. The finder normalizes the records, removes outliers, scores each listing on year, odometer, trim, distance, condition and history, and widens the radius, then the years, then the trim until at least three comparables remain, without searching again. `CompReviewTask` then asks Claude to flag problems in the listing text (salvage title, trim mismatch, likely duplicate, price too low to trust); the code applies a fixed penalty per flag and re-ranks. The seller can exclude a listing or pin one; this re-sorts the snapshot and marks the active price stale. **Hybrid**: retrieval and review are AI-assisted; filtering, scoring and ranking are code.
 
@@ -126,7 +126,7 @@ Video links are in Section 7, and each feature's link is repeated in its table.
 | Implemented classes/files and responsibilities | `presentation/PricingTab`, `PriceLadder`; `AvsaCli` (`price --strategy ... [--accept]`); `tools/PricingTool`; `services/PricingEngine` (baseline, adjustments, ranges), `PricingStrategy`, `MaxProfitStrategy`, `QuickSaleStrategy`; `domain/PricingParameters` (margin, dealer spread, odometer rate; validation), `PriceRecommendation`, `PriceAdjustment`; `agent/tasks/PriceExplanationTask` (AI explanation and capped proposals) |
 | Key methods | `AgentController.recommendPrice(strategy, params, manualBaseline)`, `acceptPrice(rec, acceptedAiIds)`; `PricingEngine.recommend(input, strategy)`; `PricingStrategy.askingPrice(wholesale, retail, margin)`, `walkAwayFloor(wholesale, retail)`; `PricingParameters.validate()` |
 | Design patterns | Strategy, Command, Facade |
-| Video link/timestamp | F03 GUI clip; CLI part 1 (Section 7) |
+| Video link/timestamp | [GUI video](https://youtu.be/vmIZyS4IQ6s); [CLI part 1 at 2:28](https://youtu.be/yZ2xhP55pgk?t=148) |
 
 **Collaboration.** The engine adjusts each comparable to the seller's odometer reading, takes the similarity-weighted median as the baseline, then subtracts condition and history deductions. The expected selling price is the value minus the negotiation margin; the retail range is spread around it, and the wholesale range is retail minus the dealer spread. The chosen strategy sets the asking price and walk-away floor: maximum profit asks the top of retail plus the negotiation margin and walks away below the top of wholesale; quick sale asks the top of wholesale and walks away below its bottom. `PriceExplanationTask` asks Claude to explain the computed figures (it may state only those figures) and to propose at most three adjustments for things the engine cannot know, each capped at 3%; none applies unless the seller ticks it. Invalid parameters (a spread of 100% or more, a negative margin) are rejected before running. **Hybrid**: every number is code; the explanation and optional proposals are AI.
 
@@ -140,7 +140,7 @@ Video links are in Section 7, and each feature's link is repeated in its table.
 | Implemented classes/files and responsibilities | `presentation/HistoryTab` (import, review and edit, save); `AvsaCli` (`history import --file [--confirm]`, `history set`); `tools/HistoryImportTool`; `infrastructure/history/HistoryImportService`, `HistoryImporter` (target), `CarfaxPdfAdapter` + `PdfTextExtractor` (Apache PDFBox), `JsonHistoryAdapter` + `JsonMapper`, `ManualHistoryImporter`, `HistoryConsistencyChecker`; `domain/VehicleHistory`, `ConsistencyReport` |
 | Key methods | `AgentController.importHistory(input)`, `confirmHistory(history)`; `HistoryImportService.importFrom(input, profile)`; `HistoryImporter.supports(input)`, `importHistory(input)`; `HistoryConsistencyChecker.check(history, profile)`; `Session.setHistory(history)` |
 | Design patterns | Adapter, Command, Facade, Observer (`HistoryUpdated`) |
-| Video link/timestamp | F04 GUI clip; CLI part 1 (Section 7) |
+| Video link/timestamp | [GUI video](https://youtu.be/bzbRfNl-VDs); [CLI part 1 at 0:59](https://youtu.be/yZ2xhP55pgk?t=59) |
 
 **Collaboration.** The service picks the first importer that supports the file. `CarfaxPdfAdapter` adapts the PDF text extractor to the `HistoryImporter` interface and reads owners, service records, lien status and registration provinces; `JsonHistoryAdapter` adapts the JSON mapper. The consistency checker compares the history with the profile: a different VIN is a blocking warning (Save is disabled), and a recorded odometer reading above the profile or an outstanding lien is a warning. Nothing is stored until the seller confirms; confirming marks the active price stale, since pricing uses owners, accidents and service records. **Deterministic.**
 
@@ -154,7 +154,7 @@ Video links are in Section 7, and each feature's link is repeated in its table.
 | Implemented classes/files and responsibilities | `presentation/PositioningTab` (side-by-side table, percentile table, claim cards with citations); `AvsaCli` (`position`); `tools/PositioningTool`; `services/PositioningAnalyzer` (percentiles), `ClaimValidator` (evidence check); `agent/tasks/PositioningTask` (AI claims); `domain/PositioningReport`, `Claim`, `PercentileMetric` |
 | Key methods | `AgentController.analyzePositioning()`; `PositioningAnalyzer.metrics(profile, asking, comps)`; `ClaimValidator.filter(report, comps, profile)` |
 | Design patterns | Command, Facade |
-| Video link/timestamp | F05 GUI clip; CLI part 2 (Section 7) |
+| Video link/timestamp | [GUI video](https://youtu.be/j46VtSMiRgY); [CLI part 2 at 0:00](https://youtu.be/J8UUGADc5bA?t=0) |
 
 **Collaboration.** The analyzer computes where the car's price, odometer and year fall among the top five comparables that are not excluded. `PositioningTask` gives Claude those metrics and the comparables labelled C1-C5 and asks for advantages, weaknesses, remedies, talking points and a price justification, each citing its evidence. `ClaimValidator` drops any claim with no evidence, an unknown reference, a number that matches neither the car nor the cited listings, or a comparison the cited listings contradict, and the report says how many claims were removed. With fewer than three comparables the report is limited and says so; without the AI, only the metrics are shown, labelled. **Hybrid.**
 
@@ -168,7 +168,7 @@ Video links are in Section 7, and each feature's link is repeated in its table.
 | Implemented classes/files and responsibilities | `presentation/ForecastTab` (chart and table); `AvsaCli` (`forecast --holding`); `tools/ForecastTool`; `services/DepreciationCalculator`, `DepreciationRateTable` (bands from `config/depreciation-rates.csv`, built-in defaults), `ForecastInput`; `domain/DepreciationForecast`, `ForecastPoint` |
 | Key methods | `AgentController.forecast(monthlyHoldingCost)`; `DepreciationCalculator.forecast(input)`, `monthlyRate(annualRate)`; `DepreciationRateTable.loadOrDefault(file)`, `bandFor(segment, age)`, `covers(segment, age)` |
 | Design patterns | Command, Facade |
-| Video link/timestamp | F06 GUI clip; CLI part 2 (Section 7) |
+| Video link/timestamp | [GUI video](https://youtu.be/dHx9i0koxnQ); [CLI part 2 at 0:46](https://youtu.be/J8UUGADc5bA?t=46) |
 
 **Collaboration.** Starting from the expected retail price, the calculator applies the slow and fast annual rates for the car's segment and age, converted to monthly rates, to give the value at 3, 6 and 12 months, the value lost, and the net after the monthly holding cost. It reports the first month in which waiting nets less than selling to a dealer today. A negative holding cost is rejected; an age outside the table uses the oldest band with a warning; a missing or corrupt rate file falls back to the built-in table with a warning. **Deterministic.**
 
@@ -182,7 +182,7 @@ Video links are in Section 7, and each feature's link is repeated in its table.
 | Implemented classes/files and responsibilities | `presentation/ListingTab` (options, editable text, validation panel, Make shorter, override); `AvsaCli` (`listing generate/show/override`); `tools/ListingTool`; `agent/tasks/ListingDraftTask` (AI draft with validator feedback); `services/ListingValidator` (facts, banned claims, disclosure, length), `TemplateListingWriter` (fallback); `domain/GeneratedListing`, `ValidationReport`, `VehicleFacts` (facts without the VIN) |
 | Key methods | `AgentController.generateListing(options)`, `editListing(edit)`, `overrideListingValidation()`; `ListingValidator.validate(listing, facts)`; `TemplateListingWriter.write(facts, options)` |
 | Design patterns | Command, Facade, Observer (`ListingGenerated`) |
-| Video link/timestamp | F07 GUI clip; CLI part 2 (Section 7) |
+| Video link/timestamp | [GUI video](https://youtu.be/gT_0_fGKbKM); [CLI part 2 at 1:19](https://youtu.be/J8UUGADc5bA?t=79) |
 
 **Collaboration.** `ListingDraftTask` gives Claude the vehicle facts, the active price, the defects that must be disclosed and the chosen tone. Each draft goes through `ListingValidator`: the title must name the year, make and model; kilometres, years and prices in the text must match the profile; banned claims ("flawless", "no issues", and "accident-free" unless the history confirms it) are rejected; every defect must appear in the condition disclosure; and the length must fit. A failing draft is sent back with the violations, up to three attempts; if it still fails, the best draft is shown with red warnings and export is blocked until the seller fixes it or explicitly overrides. Seller edits are validated the same way. Without the AI, a template listing is written from the facts and labelled. **Hybrid.**
 
@@ -196,7 +196,7 @@ Video links are in Section 7, and each feature's link is repeated in its table.
 | Implemented classes/files and responsibilities | `presentation/ExportTab` (preview, character counters, copy, save); `AvsaCli` (`export --platform ... [--out]`); `tools/ExportTool`; `services/ExporterFactory`, `ListingExporter`, `AutoTraderExporter`, `KijijiExporter`, `FacebookMarketplaceExporter`, `ExportBlockedException`; `infrastructure/PlatformProfileLoader` (`config/platform-profiles.json`) |
 | Key methods | `AgentController.exportListing(platform, out)`; `ExporterFactory.createExporter(platform)`; `ListingExporter.export(listing)` (final), `checkPrerequisites`, `mapFields`, `applyLimits`, `render`, `verifyDisclosure(listing, fields, text)` |
 | Design patterns | Factory Method, Template Method, Command, Facade |
-| Video link/timestamp | F08 GUI clip; CLI part 2 (Section 7) |
+| Video link/timestamp | [GUI video](https://drive.google.com/file/d/1CKRKgxRL1UXmZxKejkH_DfNJ7EWiMdYA/view?usp=sharing); [CLI part 2 at 1:56](https://youtu.be/J8UUGADc5bA?t=116) |
 
 **Collaboration.** The tool refuses a listing that failed validation and was not overridden. Otherwise the factory builds the platform's exporter with its rules, and the exporter's final `export()` method runs the fixed sequence: check prerequisites, map fields, trim optional sections in a fixed order (keywords, then features, then maintenance) until the text fits, render, and verify that the condition disclosure and the price survived. The GUI shows the text with per-field character counters and copies it to the clipboard or saves it to a file. **Deterministic.**
 
@@ -210,7 +210,7 @@ Video links are in Section 7, and each feature's link is repeated in its table.
 | Implemented classes/files and responsibilities | `presentation/SimulatorTab` (chat, negotiation panel, coaching card); `AvsaCli` (`simulate start/say/end/show`); `services/BuyerSimulator`, `NegotiationTracker` (offers and the seller's lowest price); `agent/tasks/BuyerTurnTask`, `CoachingTask` (AI); `agent/MemoryManager`, `ConversationMemory`; `domain/SimulationSession`, `ChatTurn`, `CoachingReport`, `Persona` |
 | Key methods | `AgentController.startSimulation(persona)`, `sendSellerMessage(text)`, `endSimulation()`; `BuyerSimulator.start(persona, listing, facts, floor)`, `reply(session, facts, text)`, `end(session, facts)`; `NegotiationTracker.record(turn)`, `floorFeedback()` |
 | Design patterns | Facade |
-| Video link/timestamp | F09 GUI clip; CLI part 3 (Section 7) |
+| Video link/timestamp | [GUI video](https://drive.google.com/file/d/1brPqtvJzG0ENytJlac4F06PCuiHDmCYZ/view?usp=sharing); [CLI part 3 at 0:00](https://youtu.be/Xw3Ydp8oRzE?t=0) |
 
 **Collaboration.** The code sets each persona's opening offer and highest price from the asking price and floor (for example, the low-baller opens at 70% of asking). `BuyerTurnTask` asks Claude to play the buyer, with the listing text, the conversation window from `MemoryManager` and those limits; a reply that lowers an earlier offer or states other kilometres or years is rejected and asked again. `NegotiationTracker` reads offers and the seller's prices, including prices typed without a dollar sign ("24,100", "24k"). Ending the chat produces coaching: floor feedback from the tracker, and disclosure feedback, warning signs and listing gaps from `CoachingTask`. The suspicious persona only shows common warning signs to recognize. Off-topic messages get an in-character reply; the simulator cannot run without the AI and says so. **AI-based**, with the offers and limits set by code.
 
@@ -224,7 +224,7 @@ Video links are in Section 7, and each feature's link is repeated in its table.
 | Implemented classes/files and responsibilities | `presentation/SessionsTab` (list, rename, duplicate, delete, backup, compare searches, price chart), `CurrentSessionFile` (open session shared by GUI and CLI); `AvsaCli` (`session list/load/delete/rename/duplicate/backup/compare`); `application/SessionService`, `AutoSaveListener`; `infrastructure/SessionRepository`, `JsonSessionRepository` (one JSON file per session, quarantine, pending writes), `SchemaMigrator`; `domain/Session`, `SnapshotComparison` |
 | Key methods | `SessionService.open`, `list`, `rename`, `duplicate`, `delete`, `backup(folder)`, `compare(a, b)`, `saveCurrent()`; `JsonSessionRepository.save`, `load`, `quarantined()`; `SchemaMigrator.migrate(json)` |
 | Design patterns | Observer (`AutoSaveListener`), Facade |
-| Video link/timestamp | F10 GUI clip; CLI part 3 (Section 7) |
+| Video link/timestamp | [GUI video](https://drive.google.com/file/d/1fYh2aPBu3VYEMlMbVgIpyk3HmTwFRh5y/view?usp=sharing); [CLI part 3 at 1:18](https://youtu.be/Xw3Ydp8oRzE?t=78) |
 
 **Collaboration.** Every state-changing event is published on the event bus; `AutoSaveListener` saves the current session, and the GUI's status bar shows when it was saved. If the folder cannot be written, the session stays in memory, the status bar says it is not saved, and saving is retried. A corrupt file is moved to a quarantine folder and reported while the other sessions load; a file from an older schema is migrated, and one from a newer schema opens read-only. Deleting asks for confirmation, and an unknown session id is reported as an input error. **Deterministic.**
 
@@ -238,7 +238,7 @@ Video links are in Section 7, and each feature's link is repeated in its table.
 | Implemented classes/files and responsibilities | `presentation/OffersTab` (offer form, verdict card, offer log); `AvsaCli` (`offer add/list`); `tools/OfferEvaluationTool`; `services/OfferEvaluator` (verdict, counter-offer, compare with waiting); `agent/tasks/CounterScriptTask` (AI reply script); `domain/OfferEvaluation`, `Offer` |
 | Key methods | `AgentController.evaluateOffer(offer)`; `OfferEvaluator.evaluate(offer, rec, forecast)`, `classify(amount, wholesale)`, `counter(verdict, amount, wholesale)` |
 | Design patterns | Command, Facade (the verdict uses the Strategy-produced price ladder) |
-| Video link/timestamp | F11 GUI clip; CLI part 3 (Section 7) |
+| Video link/timestamp | [GUI video](https://drive.google.com/file/d/1C_qEgA4WL-_K9CwYuQubvfcRMd3ffMAN/view?usp=sharing); [CLI part 3 at 1:57](https://youtu.be/Xw3Ydp8oRzE?t=117) |
 
 **Collaboration.** The evaluator places the offer in the wholesale range: low-ball below it, below average in the lower half, fair in the upper half, strong above it. It computes the gap to the top of wholesale and a counter-offer (never below the seller's walk-away floor), and, when a forecast exists, compares the offer with what a private sale is expected to net after waiting. `CounterScriptTask` asks Claude for a reply script that may quote only those computed figures and the comparables' prices. A non-numeric or non-positive offer is rejected; an offer above the retail range must be confirmed as a likely typo; without the AI a template script is used. **Hybrid.**
 
@@ -252,7 +252,7 @@ Video links are in Section 7, and each feature's link is repeated in its table.
 | Implemented classes/files and responsibilities | `presentation/AssistantPanel` (goal box, quick actions, plan view, checkpoint dialog); `AvsaCli` (`run "goal" [--auto-approve]`, `run approve/change-strategy/reject/resume/cancel/show`); `agent/Planner`, `PlanValidator`, `StepCatalog`, `tasks/PlanProposalTask` (AI plan); `application/PlanExecutor` (context), `PlanRunState` + `RunningState`, `AwaitingApprovalState`, `PausedState`, `CompletedState`, `CancelledState`, `StepRunner` (implemented by `AgentController.PlanSteps`); events `StepProgress`, `CheckpointReached`; `domain/Plan`, `PlanStep`, `SalesPackage` |
 | Key methods | `AgentController.runGoal(goal, autoApprove)`, `answerCheckpoint(decision)`, `resumeRun()`, `cancelRun()`, `currentPlan()`; `Planner.propose(goal, profile, autoApprove)`; `PlanValidator.validate(plan)`; `PlanExecutor.execute(plan, sessionId)`, `approve(decision)`, `resume()`, `cancel()` |
 | Design patterns | State, Observer, Facade (and Command through the feature methods each step calls) |
-| Video link/timestamp | F12 GUI clip; CLI part 3 (Section 7) |
+| Video link/timestamp | [GUI video](https://drive.google.com/file/d/1wXQKItRLroQgIqUD1LJJ-5Kr4r5fAist/view?usp=sharing); [CLI part 3 at 2:43](https://youtu.be/Xw3Ydp8oRzE?t=163) |
 
 **Collaboration.** `PlanProposalTask` gives Claude the goal, the vehicle and the step catalog. Claude answers with steps, a strategy and platforms, or a clarifying question, or an out-of-scope notice (which lists what the assistant can do); unknown step names are sent back for repair, and the fallback is a template plan for the goal. `PlanValidator` adds missing prerequisites, drops an export with no platform, orders the steps, marks the price and listing steps as checkpoints and caps the count. `PlanExecutor` then runs each step through the facade's own feature methods, retrying a failed step up to twice. After a checkpoint step it waits for the seller: Approve accepts the price or listing, Change strategy re-runs pricing with the other strategy, and Reject pauses the plan, which can be resumed or cancelled. Cancelling keeps finished results and makes no partial exports. A completed plan produces a sales package. **Hybrid**: AI planning, code-validated and code-executed.
 
@@ -417,8 +417,8 @@ No Stage 1 feature or pattern was removed or replaced. The changes below are mod
 
 | Tool or platform | LLM/model | Used for | Token cost | Money cost |
 |---|---|---|---|---|
-| Claude Code (VS Code extension), on the Claude Pro plan | Claude Opus 5.5 (`claude-opus-5-5`) | All implementation work (Section 5.2): code, tests, CLI, GUI, diagrams, debugging, demo rehearsal and recording scripts, this report's draft | 196.8 million tokens from Oct 27 to Nov 8 (187.6M cache reads, 8.4M cache writes, 0.83M output, about 1,200 new input), from the session transcripts | Paid through the Claude Pro subscription: CAD $28 per month plus tax, about CAD $31 per month in total. API-equivalent value about $121 at $4/$20 per million input/output tokens, $8 cache writes, $0.20 cache reads |
-| Claude API (Claude Console), called by AVSA itself | Claude Haiku 5.5 (`claude-haiku-5-5`) | The application's AI features (F02 live search and review, F03, F05, F07, F09, F11, F12) during development, testing and rehearsal | 1,982,371 input and 209,168 output tokens, 48 web searches (Console, as of Nov 8) | About $2.05 of prepaid credit ($5.65 granted Nov 2; $3.60 left on Nov 8); on Nov 5 the total was $1.13 ($0.71 tokens, $0.42 web search) |
+| Claude Code (VS Code extension), on the Claude Pro plan | Claude Opus 5.5 (`claude-opus-5-5`) | All implementation work (Section 5.2): code, tests, CLI, GUI, diagrams, debugging, demo rehearsal and recording scripts, this report | 382.4 million tokens from Oct 27 to Nov 15 (370.4M cache reads, 10.8M cache writes, 1.12M output, about 2,100 new input), from the session transcripts | Paid through the Claude Pro subscription: CAD $28 per month plus tax, about CAD $31 per month in total. API-equivalent value about $183 at $4/$20 per million input/output tokens, $8 cache writes, $0.20 cache reads |
+| Claude API (Claude Console), called by AVSA itself | Claude Haiku 5.5 (`claude-haiku-5-5`) | The application's AI features (F02 live search and review, F03, F05, F07, F09, F11, F12) during development, testing and rehearsal | 1,982,371 input and 209,168 output tokens, 48 web searches (Console, as of Nov 8; the recordings on Nov 9-14 made further calls that are not included) | About $2.05 of prepaid credit ($5.65 granted Nov 2; $3.60 left on Nov 8); on Nov 5 the total was $1.13 ($0.71 tokens, $0.42 web search) |
 | Claude (claude.ai chat) | Claude | Research for pricing defaults: a table of market values and sources for margins, depreciation, time to sell and deductions (Section 5.3) | Not metered separately | Included in the Claude Pro subscription |
 
 Stage 1 work (before October 20) used a further 42.9 million Claude Code tokens and is not counted above. No implementation work was done in period 1 (October 20-26).
@@ -428,8 +428,9 @@ The Claude Code figures come from the session transcripts in `~/.claude/projects
 | Period | Claude Code tokens | API-equivalent |
 |---|---|---|
 | P2, Oct 27-Nov 2 | 89.8M | about $64 |
-| P3, Nov 3-9 (to Nov 8) | 107.0M | about $58 |
-| Total | 196.8M | about $121 |
+| P3, Nov 3-9 | 264.5M | about $108 |
+| Nov 10-15 (extension: recording and the final report) | 28.1M | about $12 |
+| Total | 382.4M | about $183 |
 
 ## 5.2 Representative interactions
 
@@ -457,7 +458,7 @@ The author reviewed the design decisions, ran the application, and is responsibl
 
 ## 6.1 Weekly commit summary
 
-The repository has 46 commits between October 27 and November 8 (Toronto time); 43 change implementation or test code. Links go to each commit on GitHub (<https://github.com/parsamd1/EECS3311_TermProject/commit/HASH>).
+The repository has 50 commits between October 27 and November 14 (Toronto time), not counting the final update of this report; 45 change implementation or test code. Links go to each commit on GitHub (<https://github.com/parsamd1/EECS3311_TermProject/commit/HASH>).
 
 **Period 1 (October 20-26): no commits.** The author missed this period. On October 27 the instructor approved, by email, making up the five missed commits by making ten in period 2. The email is reproduced in Appendix A with the email addresses removed.
 
@@ -514,11 +515,18 @@ The repository has 46 commits between October 27 and November 8 (Toronto time); 
 | Nov 8 | [403db6b](https://github.com/parsamd1/EECS3311_TermProject/commit/403db6b) | Retry live search unless it returns three usable verified listings (F02) |
 | Nov 8 | [794565d](https://github.com/parsamd1/EECS3311_TermProject/commit/794565d) | Keep saved market results per source (F02) |
 
-Three further period-3 commits are documentation and are not counted: the updated diagrams ([581f699](https://github.com/parsamd1/EECS3311_TermProject/commit/581f699)), this report ([3520169](https://github.com/parsamd1/EECS3311_TermProject/commit/3520169)) and the README ([9eb1b9d](https://github.com/parsamd1/EECS3311_TermProject/commit/9eb1b9d)).
+Five further period-3 commits are documentation and are not counted: the updated diagrams ([581f699](https://github.com/parsamd1/EECS3311_TermProject/commit/581f699)), this report ([3520169](https://github.com/parsamd1/EECS3311_TermProject/commit/3520169), [06df506](https://github.com/parsamd1/EECS3311_TermProject/commit/06df506), [e8c8511](https://github.com/parsamd1/EECS3311_TermProject/commit/e8c8511)) and the README ([9eb1b9d](https://github.com/parsamd1/EECS3311_TermProject/commit/9eb1b9d)).
+
+**After period 3 (November 10-15, the deadline extension): 2 code commits**, fixes for defects found while recording the videos (Section 6.3).
+
+| Date | Commit | Change |
+|---|---|---|
+| Nov 14 | [08afd39](https://github.com/parsamd1/EECS3311_TermProject/commit/08afd39) | Ask for a listing title that fits every marketplace; the plan summary names only the marketplaces it fits (F07, F12) |
+| Nov 14 | [aa7d3fb](https://github.com/parsamd1/EECS3311_TermProject/commit/aa7d3fb) | Say why the buyer simulator cannot run without the AI, without claiming a fallback was used (F09) |
 
 ## 6.2 Verification performed
 
-- **Automated tests.** 248 JUnit tests in 33 test classes, all passing (`./mvnw test`); 2 live tests that call the real API are skipped unless `AVSA_LIVE_TESTS=true`. They cover every feature's rules and error cases, for example: `PricingEngineTest` (17: baseline, adjustments, strategies, sanity checks), `ListingValidatorTest` (15), `ComparableFinderTest` (14: widening, outliers, scoring, review), `SessionPersistenceTest` (14: save/load, quarantine, migration, read-only, unknown ids), `HistoryImportTest` (13), `ListingExporterTest` (12: limits, trimming order, disclosure), `OfferEvaluatorTest` (11), `DepreciationCalculatorTest` (11), `AgentControllerTest` (11), `LiveSearchSourceTest` (12: only fetched pages kept, at least three usable listings or a retry, approximate locations), `AiTaskRunnerTest` (9: repair, fallback, labelling with a scripted `MockLLMClient`), `PlanExecutorTest` (7: every state transition) and `GuidedWorkflowTest` (3: a plan end to end, including saving and restoring).
+- **Automated tests.** 250 JUnit tests in 33 test classes, all passing (`./mvnw test`); 2 live tests that call the real API are skipped unless `AVSA_LIVE_TESTS=true`. They cover every feature's rules and error cases, for example: `PricingEngineTest` (17: baseline, adjustments, strategies, sanity checks), `ListingValidatorTest` (15), `ComparableFinderTest` (14: widening, outliers, scoring, review), `SessionPersistenceTest` (14: save/load, quarantine, migration, read-only, unknown ids), `HistoryImportTest` (13), `ListingExporterTest` (12: limits, trimming order, disclosure), `OfferEvaluatorTest` (11), `DepreciationCalculatorTest` (11), `AgentControllerTest` (11), `LiveSearchSourceTest` (12: only fetched pages kept, at least three usable listings or a retry, approximate locations), `AiTaskRunnerTest` (9: repair, fallback, labelling with a scripted `MockLLMClient`), `PlanExecutorTest` (7: every state transition) and `GuidedWorkflowTest` (4: a plan end to end, including saving and restoring, and a title too long for Kijiji).
 - **Real runs with the API.** Every AI feature was run against Claude Haiku 5.5 in both the CLI and the GUI: live searches (between 3 and 20 listings per run, about one to three minutes each), price explanations, positioning claims, listings that passed validation, counter-offer scripts, practice negotiations with coaching, and guided plans through both checkpoints.
 - **Running without a key.** With no API key, every AI feature uses its labelled fallback, and the simulator says it needs the AI.
 - **Demo rehearsal.** Each feature was driven through scripted runs of the real GUI and CLI, including one error case per feature, and each screen was inspected.
@@ -541,6 +549,8 @@ Three further period-3 commits are documentation and are not counted: the update
 | A live search returned only cars several years older than the seller's (the engine adjusts for kilometres, not model year), which priced the car too low | Recording | The search prefers the seller's model year ([2730abf](https://github.com/parsamd1/EECS3311_TermProject/commit/2730abf)) |
 | A live answer with too few usable listings was accepted (one verified listing was enough) | Recording | At least three usable listings or a retry, then the labelled fallback ([403db6b](https://github.com/parsamd1/EECS3311_TermProject/commit/403db6b)) |
 | A CSV import replaced the saved live result, so a failed live search would have fallen back to the CSV listings | Code review during recording | Saved results kept per source ([794565d](https://github.com/parsamd1/EECS3311_TermProject/commit/794565d)) |
+| In a guided run the AI wrote a 68-character title, which Kijiji (64) rejects at export, and the plan summary then said both "formatted for Kijiji" and "Too long for Kijiji" | Recording | The listing prompt asks for a title of at most 60 characters, and the summary names only the marketplaces the listing fits ([08afd39](https://github.com/parsamd1/EECS3311_TermProject/commit/08afd39)) |
+| Without an API key, the simulator's message ended with "a fallback was used", although no buyer is invented | No-key rehearsal | The message gives the reason only ([aa7d3fb](https://github.com/parsamd1/EECS3311_TermProject/commit/aa7d3fb)) |
 
 ## 6.4 Remaining limitations
 
@@ -552,23 +562,23 @@ See Section 1.4. The full deterministic test suite and KUMA agent validation are
 
 Each feature has its own GUI video, in which the narration identifies the feature and a caption banner shows its ID and name. The three CLI videos cover all twelve features in the terminal, and one video shows the labelled fallbacks without an API key. Every video shows how the feature is invoked, the input, the output, where the AI is involved, and at least one error case.
 
-PLACEHOLDER: the video links and timestamps are added after recording on November 9. All links are viewable without an access request.
+All links open without signing in or requesting access. The GUI videos for F01-F07 and the three CLI videos are unlisted YouTube videos; the CLI links open at the feature's timestamp. The GUI videos for F08-F12 and the no-key video are on Google Drive, shared with anyone who has the link (YouTube's daily upload limit was reached). Each GUI video covers one feature from its start.
 
 | Feature | GUI video | CLI video and timestamp | Error case shown |
 |---|---|---|---|
-| F01 Vehicle Profile & Condition Assessment | PENDING | CLI part 1, PENDING | Year 1975 rejected; invalid VIN warning |
-| F02 Comparable Listing Retrieval & Ranking | PENDING | CLI part 1, PENDING | CSV with two malformed rows skipped; search widened |
-| F03 Wholesale/Retail Pricing Engine | PENDING | CLI part 1, PENDING | Dealer spread of 150% rejected |
-| F04 Vehicle History Import | PENDING | CLI part 1, PENDING | VIN mismatch blocks saving; lien warning; unreadable file |
-| F05 Competitive Positioning Analysis | PENDING | CLI part 2, PENDING | Fewer than 3 comparables gives a limited report |
-| F06 Depreciation & Cost-of-Waiting Forecast | PENDING | CLI part 2, PENDING | Negative holding cost rejected |
-| F07 Listing Description Generation | PENDING | CLI part 2, PENDING | Seller edit with a banned claim and wrong mileage caught |
-| F08 Multi-Platform Export | PENDING | CLI part 2, PENDING | Export blocked for an invalid listing; unknown platform |
-| F09 Buyer Inquiry Simulator | PENDING | CLI part 3, PENDING | Off-topic message answered in character |
-| F10 Saved Sessions & History | PENDING | CLI part 3, PENDING | Delete needs confirmation; unknown session id |
-| F11 Dealer Offer Evaluator | PENDING | CLI part 3, PENDING | Non-numeric offer rejected; offer above retail confirmed |
-| F12 Guided Sales Workflow | PENDING | CLI part 3, PENDING | Out-of-scope goal explained |
-| Fallbacks without an API key (F03, F05, F07, F09, F12) | PENDING | - | Labelled template outputs; simulator unavailable |
+| F01 Vehicle Profile & Condition Assessment | [GUI video](https://youtu.be/pHML2FoBwKk) | [CLI part 1 at 0:00](https://youtu.be/yZ2xhP55pgk?t=0) | Year 1975 rejected; invalid VIN warning |
+| F02 Comparable Listing Retrieval & Ranking | [GUI video](https://youtu.be/mGYQSWGPy6g) | [CLI part 1 at 1:36](https://youtu.be/yZ2xhP55pgk?t=96) | CSV with two malformed rows skipped; search widened |
+| F03 Wholesale/Retail Pricing Engine | [GUI video](https://youtu.be/vmIZyS4IQ6s) | [CLI part 1 at 2:28](https://youtu.be/yZ2xhP55pgk?t=148) | Dealer spread of 150% rejected |
+| F04 Vehicle History Import | [GUI video](https://youtu.be/bzbRfNl-VDs) | [CLI part 1 at 0:59](https://youtu.be/yZ2xhP55pgk?t=59) | VIN mismatch blocks saving; lien warning; unreadable file |
+| F05 Competitive Positioning Analysis | [GUI video](https://youtu.be/j46VtSMiRgY) | [CLI part 2 at 0:00](https://youtu.be/J8UUGADc5bA?t=0) | Fewer than 3 comparables gives a limited report |
+| F06 Depreciation & Cost-of-Waiting Forecast | [GUI video](https://youtu.be/dHx9i0koxnQ) | [CLI part 2 at 0:46](https://youtu.be/J8UUGADc5bA?t=46) | Negative holding cost rejected |
+| F07 Listing Description Generation | [GUI video](https://youtu.be/gT_0_fGKbKM) | [CLI part 2 at 1:19](https://youtu.be/J8UUGADc5bA?t=79) | Seller edit with a banned claim and wrong mileage caught |
+| F08 Multi-Platform Export | [GUI video](https://drive.google.com/file/d/1CKRKgxRL1UXmZxKejkH_DfNJ7EWiMdYA/view?usp=sharing) | [CLI part 2 at 1:56](https://youtu.be/J8UUGADc5bA?t=116) | Export blocked for an invalid listing; unknown platform |
+| F09 Buyer Inquiry Simulator | [GUI video](https://drive.google.com/file/d/1brPqtvJzG0ENytJlac4F06PCuiHDmCYZ/view?usp=sharing) | [CLI part 3 at 0:00](https://youtu.be/Xw3Ydp8oRzE?t=0) | Off-topic message answered in character |
+| F10 Saved Sessions & History | [GUI video](https://drive.google.com/file/d/1fYh2aPBu3VYEMlMbVgIpyk3HmTwFRh5y/view?usp=sharing) | [CLI part 3 at 1:18](https://youtu.be/Xw3Ydp8oRzE?t=78) | Delete needs confirmation; unknown session id |
+| F11 Dealer Offer Evaluator | [GUI video](https://drive.google.com/file/d/1C_qEgA4WL-_K9CwYuQubvfcRMd3ffMAN/view?usp=sharing) | [CLI part 3 at 1:57](https://youtu.be/Xw3Ydp8oRzE?t=117) | Non-numeric offer rejected; offer above retail confirmed |
+| F12 Guided Sales Workflow | [GUI video](https://drive.google.com/file/d/1wXQKItRLroQgIqUD1LJJ-5Kr4r5fAist/view?usp=sharing) | [CLI part 3 at 2:43](https://youtu.be/Xw3Ydp8oRzE?t=163) | Out-of-scope goal explained |
+| Fallbacks without an API key (F03, F05, F07, F09, F12) | [GUI video](https://drive.google.com/file/d/1QpafSe_hlDwudj2NcPCiKE-OO4-JAorX/view?usp=sharing) | - | Labelled template outputs; simulator unavailable |
 
 ---
 
