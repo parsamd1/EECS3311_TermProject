@@ -28,7 +28,6 @@ import avsa.domain.DefectType;
 import avsa.domain.FuelType;
 import avsa.domain.ExportedListing;
 import avsa.domain.GeneratedListing;
-import avsa.domain.ListingFlag;
 import avsa.domain.ListingOptions;
 import avsa.domain.Location;
 import avsa.domain.MarketSnapshot;
