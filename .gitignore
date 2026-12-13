@@ -19,3 +19,8 @@ config.local.json
 
 # Personal AI usage records (summarized in the Stage 2 report instead)
 /Usage report/
+
+# KUMA evaluation: built JARs and raw run output (redacted evidence is committed separately)
+/kuma/course-demo/my-agent.jar
+/kuma/course-demo/java-example/target/
+/kuma/course-demo/results/

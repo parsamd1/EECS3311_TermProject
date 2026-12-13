@@ -45,7 +45,11 @@ import avsa.tools.MarketSearchTool;
 import avsa.tools.OfferEvaluationTool;
 import avsa.tools.PositioningTool;
 import avsa.tools.PricingTool;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.time.Clock;
 import java.util.List;
 
@@ -64,14 +68,34 @@ public final class AvsaApplication {
      * @param llm the model to use; null to use Claude when a key is configured
      */
     public static AgentController create(AppConfig config, Path dataDir, Clock clock, LLMClient llm) {
+        return create(config, dataDir, clock, llm, llm != null || config.llmApiKey().isPresent());
+    }
+
+    /** Creates an application that may use the configured model but always uses the seeded market data. */
+    public static AgentController createWithSeededSearch(AppConfig config, Path dataDir, Clock clock) {
+        return createWithSeededSearch(config, dataDir, clock, Path.of("."));
+    }
+
+    /** Same as {@link #createWithSeededSearch(AppConfig, Path, Clock)}, with an explicit working directory. */
+    public static AgentController createWithSeededSearch(AppConfig config, Path dataDir, Clock clock,
+                                                         Path workingDirectory) {
+        return create(config, dataDir, clock, null, false, resolveSeededDataset(workingDirectory));
+    }
+
+    private static AgentController create(AppConfig config, Path dataDir, Clock clock, LLMClient llm,
+                                          boolean liveConfigured) {
+        return create(config, dataDir, clock, llm, liveConfigured, SEEDED_DATASET);
+    }
+
+    private static AgentController create(AppConfig config, Path dataDir, Clock clock, LLMClient llm,
+                                          boolean liveConfigured, Path seededDataset) {
         AgentTrace trace = new AgentTrace(clock);
         LLMClient client = llm != null ? llm : config.llmApiKey().isPresent() ? new ClaudeClient(config)
                 : new MockLLMClient().alwaysFail(MockLLMClient.FailureMode.UNAVAILABLE,
                         "No API key is set (copy .env.example to .env and add one).");
         AiTaskRunner ai = new AiTaskRunner(new PromptComposer(), client, new ResponseParser(new JsonMapper()), trace);
-        boolean liveConfigured = llm != null || config.llmApiKey().isPresent();
         LiveSearchSource live = liveConfigured ? new LiveSearchSource(ai, clock) : new LiveSearchSource();
-        MarketSources sources = new MarketSources(SEEDED_DATASET, live,
+        MarketSources sources = new MarketSources(seededDataset, live,
                 new ListingCache(dataDir.resolve("cache").resolve("listings.json"), new JsonMapper()), clock);
         Gazetteer gazetteer = new Gazetteer();
         ListingValidator validator = new ListingValidator(clock);
@@ -97,5 +121,23 @@ public final class AvsaApplication {
         return new AgentController(sessions, tools, events, trace, validator, ai, liveConfigured,
                 new BuyerSimulator(ai, new MemoryManager(), clock),
                 new Planner(ai, new PlanValidator(catalog), catalog), clock);
+    }
+
+    private static Path resolveSeededDataset(Path workingDirectory) {
+        Path local = workingDirectory.resolve(SEEDED_DATASET);
+        if (Files.isReadable(local)) {
+            return local;
+        }
+        try (InputStream bundled = AvsaApplication.class.getResourceAsStream("/data/listings.csv")) {
+            if (bundled == null) {
+                throw new IllegalStateException("The bundled seeded listings are missing.");
+            }
+            Path extracted = Files.createTempFile("avsa-seeded-listings-", ".csv");
+            Files.copy(bundled, extracted, StandardCopyOption.REPLACE_EXISTING);
+            extracted.toFile().deleteOnExit();
+            return extracted;
+        } catch (IOException e) {
+            throw new IllegalStateException("The bundled seeded listings could not be prepared.", e);
+        }
     }
 }

@@ -193,6 +193,20 @@ class AgentControllerTest {
     }
 
     @Test
+    void evaluationFactoryUsesBundledListingsWhenWorkingDirectoryHasNoDataFolder() throws Exception {
+        Path emptyWorkspace = dir.resolve("empty-workspace");
+        java.nio.file.Files.createDirectories(emptyWorkspace);
+        AgentController c = AvsaApplication.createWithSeededSearch(
+                AppConfig.load(dir.resolve("none.env"), Map.of()), dir, CLOCK, emptyWorkspace);
+        c.saveProfile(cx5());
+
+        MarketSnapshot snapshot = c.findComparables(SearchRequest.defaults(), MarketSourceType.SEEDED, null);
+
+        assertEquals(8, snapshot.rankedListings().size());
+        assertEquals("Seeded dataset", snapshot.sourceName());
+    }
+
+    @Test
     void eventBusDeliversBySubtypeAndUnsubscribes() {
         EventBus bus = new EventBus();
         List<String> got = new ArrayList<>();
