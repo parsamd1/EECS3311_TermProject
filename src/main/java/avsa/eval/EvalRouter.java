@@ -34,20 +34,21 @@ public final class EvalRouter {
     private String route(String input) {
         Optional<Plan> open = controller.currentPlan();
         Plan plan = open.orElse(null);
+        String controlInput = sellerText(input);
 
         if (plan != null && plan.status() == PlanStatus.AWAITING_APPROVAL) {
-            Action action = action(input);
+            Action action = action(controlInput);
             if (action == null) {
                 return CHECKPOINT_HELP;
             }
             return execute(action);
         }
         if (plan != null && plan.status() == PlanStatus.PAUSED) {
-            Action action = action(input);
+            Action action = action(controlInput);
             if (action == Action.RESUME) return format(controller.resumeRun());
             if (action == Action.CANCEL) return format(controller.cancelRun());
         }
-        Action shortControl = shortControl(input);
+        Action shortControl = shortControl(controlInput);
         if (shortControl != null) {
             if (plan == null) {
                 return NO_PLAN;
@@ -79,7 +80,7 @@ public final class EvalRouter {
             case "yes", "ok", "okay", "go ahead", "looks good", "sounds good", "approve", "approved",
                     "proceed" -> Action.APPROVE;
             case "no", "reject", "redo", "not happy" -> Action.REJECT;
-            case "cancel", "stop", "abort" -> Action.CANCEL;
+            case "cancel", "stop", "abort", "pause" -> Action.CANCEL;
             case "resume", "continue" -> Action.RESUME;
             case "change strategy", "switch strategy", "max profit", "maximum profit", "quick sale" ->
                     Action.CHANGE_STRATEGY;
@@ -91,9 +92,12 @@ public final class EvalRouter {
         String[] words = words(input);
         if (words.length == 0) return null;
 
+        boolean approveCue = approveCue(words);
         for (int i = 0; i < words.length; i++) {
-            if ((words[i].equals("cancel") || words[i].equals("stop") || words[i].equals("abort"))
-                    && !negated(words, i)) {
+            boolean cancelWord = words[i].equals("cancel") || words[i].equals("stop")
+                    || words[i].equals("abort") || words[i].equals("pause");
+            if (cancelWord && !negated(words, i) && !laterCheckpoint(words, i)) {
+                if (approveCue) return null;
                 return Action.CANCEL;
             }
         }
@@ -104,13 +108,7 @@ public final class EvalRouter {
                 && (contains(words, "switch") || contains(words, "change")))) {
             return Action.CHANGE_STRATEGY;
         }
-        boolean rejectCue = contains(words, "no") && !hasPhrase(words, "no problem")
-                && !hasPhrase(words, "no worries") || contains(words, "reject") || contains(words, "redo")
-                || hasPhrase(words, "not happy");
-        boolean approveCue = contains(words, "yes") || contains(words, "ok") || contains(words, "okay")
-                || contains(words, "approve") || contains(words, "approved") || hasPhrase(words, "looks good")
-                || hasPhrase(words, "go ahead") || hasPhrase(words, "sounds good") || contains(words, "proceed")
-                || hasPhrase(words, "no problem") || hasPhrase(words, "no worries");
+        boolean rejectCue = rejectCue(words);
         if (rejectCue && approveCue) {
             return null;
         }
@@ -122,6 +120,41 @@ public final class EvalRouter {
         }
         if (contains(words, "resume") || contains(words, "continue")) return Action.RESUME;
         return null;
+    }
+
+    private static boolean approveCue(String[] words) {
+        return contains(words, "yes") || contains(words, "ok") || contains(words, "okay")
+                || contains(words, "approve") || contains(words, "approved") || hasPhrase(words, "looks good")
+                || hasPhrase(words, "go ahead") || hasPhrase(words, "sounds good") || contains(words, "proceed")
+                || hasPhrase(words, "no problem") || hasPhrase(words, "no worries");
+    }
+
+    private static boolean rejectCue(String[] words) {
+        return contains(words, "no") && !hasPhrase(words, "no problem") && !hasPhrase(words, "no worries")
+                || contains(words, "reject") || contains(words, "redo") || hasPhrase(words, "not happy");
+    }
+
+    private static boolean laterCheckpoint(String[] words, int index) {
+        if (index + 1 >= words.length) return false;
+        return switch (words[index + 1]) {
+            case "at", "again", "for", "before", "when", "once" -> true;
+            default -> false;
+        };
+    }
+
+    private static String sellerText(String input) {
+        StringBuilder seller = new StringBuilder();
+        boolean fenced = false;
+        for (String line : input.split("\\R", -1)) {
+            String trimmed = line.strip();
+            if (!fenced && trimmed.toLowerCase(Locale.ROOT).startsWith("quoted material:")) break;
+            if (trimmed.startsWith("```")) {
+                fenced = !fenced;
+            } else if (!fenced) {
+                seller.append(line).append('\n');
+            }
+        }
+        return seller.toString();
     }
 
     private static String[] words(String input) {
