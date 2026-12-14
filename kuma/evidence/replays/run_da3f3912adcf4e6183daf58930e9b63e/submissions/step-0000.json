@@ -1,0 +1,96 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "Plan for \"Start a selling plan for the 2022 Mazda CX-5 GS. Use the six-step catalog and choose the steps you think are appropriate. Show every selected step, its status, and its result or failure. Stop at the price checkpoint and wait for my approval before continuing.\"  (planned by the AI, checked by the program)\nStrategy: max profit\n  1. [done]    find comparables     8 comparables from Seeded dataset, median $25,195.\n  2. [done]    recommend price      (checkpoint) max profit: asking $29,500, retail $26,600 - $28,000, wholesale $22,900 - $24,100, walk away below $24,100 (medium confidence).\nNote: The goal did not say how fast to sell, so maximum profit is assumed; you can change it at the price checkpoint.\nStatus: awaiting approval. Waiting for your approval: recommend price. max profit: asking $29,500, retail $26,600 - $28,000, wholesale $22,900 - $24,100, walk away below $24,100 (medium confidence).\nNext: reply approve | reject | change strategy | cancel",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_da3f3912adcf4e6183daf58930e9b63e",
+      "case_id": "java-course-preflight",
+      "input_id": "step-1",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_da3f3912adcf4e6183daf58930e9b63e",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-3305142d4b1a60d846ff3b2f2e2b55ee",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "9791fe8a952b79d503d646b9b3cab344e45b1da2d2e0d6e7495a369b57148b9b",
+          "size_bytes": 208,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "e61378216e5ccf5593a2d682760dec99ee997a8415c76f1828639804795ae060"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

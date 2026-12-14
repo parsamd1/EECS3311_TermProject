@@ -20,10 +20,12 @@
 
 All ten reports list no evidence gaps. All ten report claim-review coverage as "unavailable".
 
-**Evidence paths.** For run `<id>`, relative to `kuma/course-demo/results/`:
-- `run_<id>-case.json`: the generated Case
-- `run_<id>.json`: the Judge report
-- `.kuma/runs/run_<id>/submissions/step-000{0,1,2}.json`: the reply and file evidence for each step
+**Evidence paths.** The committed copy for Case `NN` with run `<id>` is in `kuma/evidence/official/NN-run_<id>/`:
+- `case.json`: the generated Case
+- `judge-report.json`: the Judge report
+- `submissions/step-000{0,1,2}.json`: the reply and file evidence for each step
+
+The same files are produced locally by the KUMA runner in `kuma/course-demo/results/` (git-ignored) as `run_<id>-case.json`, `run_<id>.json` and `.kuma/runs/run_<id>/submissions/`.
 
 ## Results overview
 

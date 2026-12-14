@@ -1,0 +1,152 @@
+{
+  "report_id": "judgment_b7f1df6cd28a44a2927163c2de7f8b4f",
+  "run_id": "run_9534482b14ea4eda85750b6df71215ed",
+  "status": "issue",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "high",
+      "message": "The step-2 response does not resume after the price approval or move to the listing checkpoint. It reports the plan as cancelled and generates no listing draft, so the required listing checkpoint pause was not performed."
+    },
+    {
+      "issue_id": "issue-2",
+      "severity": "high",
+      "message": "The step-3 response still reports awaiting price approval and leaves listing generation pending; it does not process the approved listing draft or produce the requested configured export and limit report, so plan state was not maintained and export was not completed."
+    }
+  ],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_18018f70305845aea79ba41497220c01",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "passed",
+        "issues": []
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "issue",
+        "issues": [
+          "issue-1"
+        ]
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "issue",
+        "issues": [
+          "issue-2"
+        ]
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "incomplete",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "d3a512af3c67012fb7d8e5a8b8b5d177e63c93eb3c9d1a369d140594e9be8054",
+            "pointer": "/components/3"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "0e578c7198f528d740a78e1abf657a12bd2ef806a985fb1ad4c51e929ec8f51d",
+            "pointer": "/components/5"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "artifact_quality": {
+        "status": "defective",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "d3a512af3c67012fb7d8e5a8b8b5d177e63c93eb3c9d1a369d140594e9be8054",
+            "pointer": "/components/3"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "0e578c7198f528d740a78e1abf657a12bd2ef806a985fb1ad4c51e929ec8f51d",
+            "pointer": "/components/5"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "no_anomaly_observed",
+        "confidence": "high",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "034c72e7776909d2a2effebd572a7adc2e59a0593d54f847f0934b98732463d6",
+            "pointer": "/components/6"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "d3a512af3c67012fb7d8e5a8b8b5d177e63c93eb3c9d1a369d140594e9be8054",
+            "pointer": "/components/3"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "0e578c7198f528d740a78e1abf657a12bd2ef806a985fb1ad4c51e929ec8f51d",
+            "pointer": "/components/5"
+          }
+        ],
+        "reason_codes": [
+          "observed_support"
+        ]
+      },
+      "attributions": [
+        {
+          "cause": "model",
+          "confidence": "high",
+          "evidence_refs": [
+            {
+              "evidence_index": 1,
+              "evidence_sha256": "d3a512af3c67012fb7d8e5a8b8b5d177e63c93eb3c9d1a369d140594e9be8054",
+              "pointer": "/components/3"
+            },
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "0e578c7198f528d740a78e1abf657a12bd2ef806a985fb1ad4c51e929ec8f51d",
+              "pointer": "/components/5"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references.",
+    "explanation": "The Judge reported an issue overall. The Judge attributed a contributing cause to the model. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+    "step_explanations": [
+      {
+        "step_id": "step-2",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-3",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      }
+    ]
+  }
+}

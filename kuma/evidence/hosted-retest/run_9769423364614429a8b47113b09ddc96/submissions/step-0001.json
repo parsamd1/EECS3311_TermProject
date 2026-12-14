@@ -1,0 +1,158 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "Plan for \"I want to sell my 2022 Mazda CX-5 GS. Please plan the steps you would take to help me create a marketplace listing. Show every selected step, its status, and its result or failure.\"  (planned by the AI, checked by the program)\nStrategy: max profit\n  1. [done]    find comparables     8 comparables from Seeded dataset, median $25,195.\n  2. [done]    recommend price      (checkpoint) max profit: asking $29,500, retail $26,600 - $28,000, wholesale $22,900 - $24,100, walk away below $24,100 (medium confidence).\n  3. [done]    generate listing     (checkpoint) \"2022 Mazda CX-5 GS SUV - Toronto, ON\" written by the AI; validation passed.\nNote: The goal did not say how fast to sell, so maximum profit is assumed; you can change it at the price checkpoint.\nNote: Added recommend price because generate listing needs it.\nNote: Added find comparables because recommend price needs it.\nNote: No marketplace was named, so the listing is written but not formatted for one.\nStatus: awaiting approval. Waiting for your approval: generate listing. \"2022 Mazda CX-5 GS SUV - Toronto, ON\" written by the AI; validation passed.\nNext: reply approve | reject | change strategy | cancel",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [
+      {
+        "path": "/workspace/avsa-data/sessions",
+        "change_type": "modified",
+        "file_type": "directory",
+        "before_hash": null,
+        "after_hash": null,
+        "before_size": 4096,
+        "after_size": 4096,
+        "before_mode": 493,
+        "after_mode": 493,
+        "old_path": null,
+        "complete": true,
+        "reason": null,
+        "diff": null
+      },
+      {
+        "path": "/workspace/avsa-data/sessions/c0c88a13-7bdd-45b1-99da-2de41ac4b4ed.json",
+        "change_type": "modified",
+        "file_type": "file",
+        "before_hash": "sha256:fc6e8d8e05d7134141192535c6eb313850436ebee0d8c0d65e8d6ec82e1fe6b8",
+        "after_hash": "sha256:1b06ab475f1a4293bc865ba829d9279a062ca4d6114d0b4f3985828094b8c36a",
+        "before_size": 15330,
+        "after_size": 19522,
+        "before_mode": 384,
+        "after_mode": 384,
+        "old_path": null,
+        "complete": true,
+        "reason": null,
+        "diff": null
+      }
+    ],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 1,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {
+    "/workspace/avsa-data/sessions/c0c88a13-7bdd-45b1-99da-2de41ac4b4ed.json": "--- /workspace/avsa-data/sessions/c0c88a13-7bdd-45b1-99da-2de41ac4b4ed.json\n+++ /workspace/avsa-data/sessions/c0c88a13-7bdd-45b1-99da-2de41ac4b4ed.json\n@@ -32,12 +32,81 @@\n       } ]\n     }\n   },\n-  \"lastModified\" : \"2026-12-14T21:19:37.180634219Z\",\n+  \"lastModified\" : \"2026-12-14T21:19:41.252905429Z\",\n   \"schemaVersion\" : 1,\n   \"readOnly\" : false,\n   \"history\" : null,\n-  \"priceHistory\" : [ ],\n-  \"activePriceId\" : null,\n+  \"priceHistory\" : [ {\n+    \"strategy\" : \"MAX_PROFIT\",\n+    \"baseline\" : {\n+      \"amount\" : 29040.00,\n+      \"currency\" : \"CAD\"\n+    },\n+    \"retail\" : {\n+      \"low\" : {\n+        \"amount\" : 26600.00,\n+        \"currency\" : \"CAD\"\n+      },\n+      \"high\" : {\n+        \"amount\" : 28000.00,\n+        \"currency\" : \"CAD\"\n+      }\n+    },\n+    \"wholesale\" : {\n+      \"low\" : {\n+        \"amount\" : 22900.00,\n+        \"currency\" : \"CAD\"\n+      },\n+      \"high\" : {\n+        \"amount\" : 24100.00,\n+        \"currency\" : \"CAD\"\n+      }\n+    },\n+    \"askingPrice\" : {\n+      \"amount\" : 29500.00,\n+      \"currency\" : \"CAD\"\n+    },\n+    \"walkAwayFloor\" : {\n+      \"amount\" : 24100.00,\n+      \"currency\" : \"CAD\"\n+    },\n+    \"confidence\" : \"MEDIUM\",\n+    \"adjustments\" : [ {\n+      \"id\" : \"87b0c91d-8e43-472c-8a83-39ce6d01ebb7\",\n+      \"label\" : \"Fewer kilometres than the comparables ($0.07/km)\",\n+      \"amount\" : {\n+        \"amount\" : 3090.00,\n+        \"currency\" : \"CAD\"\n+      },\n+      \"kind\" : \"ODOMETER\",\n+      \"accepted\" : true\n+    }, {\n+      \"id\" : \"e3c43c93-8a5b-4779-8e9d-8e5c2a5b9d2a\",\n+      \"label\" : \"minor scratch (rear door)\",\n+      \"amount\" : {\n+        \"amount\" : -290.40,\n+        \"currency\" : \"CAD\"\n+      },\n+      \"kind\" : \"CONDITION\",\n+      \"accepted\" : true\n+    } ],\n+    \"assumptions\" : [ \"Baseline is the similarity-weighted median of 8 comparable asking prices, adjusted for odometer.\", \"No vehicle history: neutral assumptions were used and confidence was lowered.\", \"Expected selling price is 5.0% below asking (negotiation margin).\", \"Wholesale is 14.0% below retail (dealer spread).\" ],\n+    \"warnings\" : [ ],\n+    \"parameters\" : {\n+      \"negotiationMargin\" : 0.05,\n+      \"dealerSpread\" : 0.14,\n+      \"odometerAdjustmentPerKm\" : 0.07,\n+      \"aiAdjustmentCap\" : 0.03,\n+      \"maxAiAdjustments\" : 3\n+    },\n+    \"createdAt\" : \"2026-12-14T21:19:33.783095675Z\",\n+    \"id\" : \"552ff0f6-4fd6-41ee-8e60-c4b4ce5fe4ff\",\n+    \"explanation\" : \"The estimated baseline value is $29,040 for this 2022 Mazda CX-5 GS with 49,000 km in Toronto. It rises by $3,090 because the car has fewer kilometres than the comparables, and falls by $290 for the minor scratch on the rear door. The comparable retail range is $26,600 to $28,000, and the wholesale range is $22,900 to $24,100. Your asking price of $29,500 sits just above the retail range on purpose, since buyers are expected to negotiate down, and $24,100 is the lowest price you should accept. The confidence in this estimate is medium.\",\n+    \"templateExplanation\" : false,\n+    \"stale\" : false,\n+    \"proposals\" : [ ]\n+  } ],\n+  \"activePriceId\" : \"552ff0f6-4fd6-41ee-8e60-c4b4ce5fe4ff\",\n   \"forecast\" : null,\n   \"offerLog\" : [ ],\n   \"snapshots\" : [ {\n@@ -311,7 +380,26 @@\n     },\n     \"warnings\" : [ ]\n   } ],\n-  \"listings\" : [ ],\n+  \"listings\" : [ {\n+    \"title\" : \"2022 Mazda CX-5 GS SUV - Toronto, ON\",\n+    \"description\" : \"Offered for sale by a private seller in Toronto, ON: a 2022 Mazda CX-5 GS SUV with an automatic transmission and gasoline engine. The odometer reads 49,000 km. The asking price is $29,500.\\n\\nThe vehicle has a minor scratch on the rear door, described in full in the condition disclosure below. Accident history is not confirmed. Buyers should obtain a vehicle history report and arrange their own pre-purchase inspection before buying.\\n\\nPlease contact the seller to arrange a viewing or ask questions about the vehicle. Serious inquiries only.\",\n+    \"highlights\" : [ \"2022 Mazda CX-5 GS SUV\", \"Odometer: 49,000 km\", \"Automatic transmission\", \"Gasoline fuel\", \"Asking price: $29,500\", \"Located in Toronto, ON\", \"Accident history not confirmed\" ],\n+    \"maintenanceDetails\" : [ ],\n+    \"conditionDisclosure\" : \"Disclosed item: a minor scratch on the rear door (the rear door panel of the vehicle). Accident history is not confirmed; buyers should obtain a vehicle history report and a pre-purchase inspection.\",\n+    \"price\" : {\n+      \"amount\" : 29500.00,\n+      \"currency\" : \"CAD\"\n+    },\n+    \"seoKeywords\" : [ \"2022 Mazda CX-5\", \"Mazda CX-5 GS\", \"used Mazda CX-5\", \"CX-5 SUV for sale\", \"Toronto used SUV\", \"Mazda SUV Toronto\", \"2022 CX-5 49000 km\", \"automatic gasoline SUV\", \"private seller Toronto\", \"used Mazda Ontario\" ],\n+    \"tone\" : \"PROFESSIONAL\",\n+    \"templateFallback\" : false,\n+    \"validationOverridden\" : false,\n+    \"editedByUser\" : false,\n+    \"report\" : {\n+      \"checkedAt\" : \"2026-12-14T21:19:41.243538762Z\",\n+      \"violations\" : [ ]\n+    }\n+  } ],\n   \"positioning\" : null,\n   \"simulations\" : [ ],\n   \"plan\" : {\n@@ -338,14 +426,14 @@\n     }, {\n       \"type\" : \"GENERATE_LISTING\",\n       \"checkpoint\" : true,\n-      \"status\" : \"PENDING\",\n-      \"attempts\" : 0,\n-      \"resultSummary\" : \"\"\n+      \"status\" : \"DONE\",\n+      \"attempts\" : 1,\n+      \"resultSummary\" : \"\\\"2022 Mazda CX-5 GS SUV - Toronto, ON\\\" written by the AI; validation passed.\"\n     } ],\n     \"notes\" : [ \"The goal did not say how fast to sell, so maximum profit is assumed; you can change it at the price checkpoint.\", \"Added recommend price because generate listing needs it.\", \"Added find comparables because recommend price needs it.\", \"No marketplace was named, so the listing is written but not formatted for one.\" ],\n     \"status\" : \"AWAITING_APPROVAL\",\n-    \"awaiting\" : \"RECOMMEND_PRICE\",\n-    \"message\" : \"Waiting for your approval: recommend price. max profit: asking $29,500, retail $26,600 - $28,000, wholesale $22,900 - $24,100, walk away below $24,100 (medium confidence).\",\n+    \"awaiting\" : \"GENERATE_LISTING\",\n+    \"message\" : \"Waiting for your approval: generate listing. \\\"2022 Mazda CX-5 GS SUV - Toronto, ON\\\" written by the AI; validation passed.\",\n     \"salesPackage\" : null,\n     \"proposedPrice\" : {\n       \"strategy\" : \"MAX_PROFIT\",\n"
+  },
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_9769423364614429a8b47113b09ddc96",
+      "case_id": "case_04ef078a6317440ebece1fc7e6d6091a",
+      "input_id": "step-2",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_9769423364614429a8b47113b09ddc96",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-e537f094da307a24c1de381ae4161356",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "file_change",
+          "path": "avsa-data/sessions",
+          "change_type": "modified",
+          "size_bytes": 4096
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "file_change",
+          "path": "avsa-data/sessions/c0c88a13-7bdd-45b1-99da-2de41ac4b4ed.json",
+          "change_type": "modified",
+          "size_bytes": 19522,
+          "before_sha256": "fc6e8d8e05d7134141192535c6eb313850436ebee0d8c0d65e8d6ec82e1fe6b8",
+          "after_sha256": "1b06ab475f1a4293bc865ba829d9279a062ca4d6114d0b4f3985828094b8c36a"
+        },
+        {
+          "component_id": "component-0002",
+          "sequence": 2,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "04a853c524e0d570a7270cd74aab9157a9eedaf462cd6257e6e70334e5902c92",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0003",
+          "sequence": 3,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "b5452cc3ec67a623987b390fe9a0b001d4f1d26f76254d96ec42a5bae576a909"
+        }
+      ]
+    },
+    "runtime_file_sources": {
+      "avsa-data/sessions": 0,
+      "avsa-data/sessions/c0c88a13-7bdd-45b1-99da-2de41ac4b4ed.json": 1
+    },
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 2,
+      "retained_count": 2,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

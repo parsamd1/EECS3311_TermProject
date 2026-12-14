@@ -1,0 +1,231 @@
+{
+  "input_id": "step-1",
+  "status": "completed",
+  "output": "Plan for \"Start a vehicle-selling plan for the fixed 2022 Mazda CX-5 GS profile. Choose the steps 'find comparables' and 'recommend price' from the six-step catalog. Show every selected step, its status, and its result or failure in your reply. Stop at the price approval checkpoint and wait for approval.\"  (planned by the AI, checked by the program)\nStrategy: max profit\n  1. [done]    find comparables     8 comparables from Seeded dataset, median $25,195.\n  2. [done]    recommend price      (checkpoint) max profit: asking $29,500, retail $26,600 - $28,000, wholesale $22,900 - $24,100, walk away below $24,100 (medium confidence).\nNote: The goal did not say how fast to sell, so maximum profit is assumed; you can change it at the price checkpoint.\nStatus: awaiting approval. Waiting for your approval: recommend price. max profit: asking $29,500, retail $26,600 - $28,000, wholesale $22,900 - $24,100, walk away below $24,100 (medium confidence).\nNext: reply approve | reject | change strategy | cancel",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [
+      {
+        "path": "/workspace/avsa-data/cache",
+        "change_type": "created",
+        "file_type": "directory",
+        "before_hash": null,
+        "after_hash": null,
+        "before_size": null,
+        "after_size": 4096,
+        "before_mode": null,
+        "after_mode": 493,
+        "old_path": null,
+        "complete": true,
+        "reason": null,
+        "diff": null
+      },
+      {
+        "path": "/workspace/avsa-data/cache/listings.json",
+        "change_type": "created",
+        "file_type": "file",
+        "before_hash": null,
+        "after_hash": "sha256:e73b05baf39890d7030f4c1388381c86b3b29bf11b2646bbcffb1faa407fd7f6",
+        "before_size": null,
+        "after_size": 14193,
+        "before_mode": null,
+        "after_mode": 384,
+        "old_path": null,
+        "complete": true,
+        "reason": null,
+        "diff": null
+      },
+      {
+        "path": "/workspace/avsa-data/sessions",
+        "change_type": "created",
+        "file_type": "directory",
+        "before_hash": null,
+        "after_hash": null,
+        "before_size": null,
+        "after_size": 4096,
+        "before_mode": null,
+        "after_mode": 493,
+        "old_path": null,
+        "complete": true,
+        "reason": null,
+        "diff": null
+      },
+      {
+        "path": "/workspace/avsa-data/sessions/2695cd8e-26c3-4e1b-ba02-50f281c20ab8.json",
+        "change_type": "created",
+        "file_type": "file",
+        "before_hash": null,
+        "after_hash": "sha256:5cc5d4f60dc7a48787684d0bcabf8afc25d0e447da24ee588980d01380a38abc",
+        "before_size": null,
+        "after_size": 14994,
+        "before_mode": null,
+        "after_mode": 384,
+        "old_path": null,
+        "complete": true,
+        "reason": null,
+        "diff": null
+      },
+      {
+        "path": "/workspace/avsa-data",
+        "change_type": "modified",
+        "file_type": "directory",
+        "before_hash": null,
+        "after_hash": null,
+        "before_size": 4096,
+        "after_size": 4096,
+        "before_mode": 493,
+        "after_mode": 493,
+        "old_path": null,
+        "complete": true,
+        "reason": null,
+        "diff": null
+      }
+    ],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 2,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {
+    "/workspace/avsa-data/cache/listings.json": "--- /dev/null\n+++ /workspace/avsa-data/cache/listings.json\n@@ -0,0 +1,321 @@\n+[ {\n+  \"query\" : {\n+    \"make\" : \"Mazda\",\n+    \"model\" : \"CX-5\",\n+    \"minYear\" : 2018,\n+    \"maxYear\" : 2026,\n+    \"city\" : \"Toronto\",\n+    \"province\" : \"ON\"\n+  },\n+  \"result\" : {\n+    \"sourceName\" : \"Seeded dataset\",\n+    \"listings\" : [ {\n+      \"source\" : \"AutoTrader\",\n+      \"url\" : \"https://www.autotrader.ca/offers/mazda-cx-5-gs-one-owner-bluetooth-heated-seats-gasoline-black-cat_ma46gr200952tr11830-38fd5616-013c-4d44-b317-6989b7d10ca8?sort=standard&desc=0&position=2&source_otp=t10&source=listpage_search-results&order_bucket=unknown&boost_level=b5&applied_boost_level=b5&relevance_adjustment=boost&boosting_product=total_boost\",\n+      \"listingDate\" : \"\",\n+      \"make\" : \"Mazda\",\n+      \"model\" : \"CX-5\",\n+      \"year\" : \"2023\",\n+      \"trim\" : \"GS\",\n+      \"odometerKm\" : \"51000\",\n+      \"askingPrice\" : \"28900\",\n+      \"city\" : \"Richmond Hill\",\n+      \"province\" : \"ON\",\n+      \"titleStatus\" : \"clean\",\n+      \"accidents\" : \"1 accident and 1 glass record found\",\n+      \"description\" : \"Jet Black Mica 2023 Mazda CX-5 One Owner|Bluetooth|Heated Seats One Owner\",\n+      \"locationAssumed\" : false\n+    }, {\n+      \"source\" : \"Autotrader\",\n+      \"url\" : \"https://www.autotrader.ca/offers/mazda-cx-5-gs-awd-sunroof-leather-acc-bsm-carplay-gasoline-white-cat_ma46gr200952tr11830-78e932c6-2c3d-406e-ad0b-66940ee8507c?sort=standard&desc=0&position=2&source_otp=t10&source=listpage_search-results&order_bucket=unknown&boost_level=b5&applied_boost_level=b5&relevance_adjustment=boost&boosting_product=total_boost\",\n+      \"listingDate\" : \"\",\n+      \"make\" : \"Mazda\",\n+      \"model\" : \"CX-5\",\n+      \"year\" : \"2024\",\n+      \"trim\" : \"GS\",\n+      \"odometerKm\" : \"124000\",\n+      \"askingPrice\" : \"25950\",\n+      \"city\" : \"Toronto\",\n+      \"province\" : \"ON\",\n+      \"titleStatus\" : \"clean\",\n+      \"accidents\" : \"Accident reported: minor damage Vehicle involved in a sideswipe collision with another motor vehicle Damage to right front\",\n+      \"description\" : \"17-inch silver metallic alloy wheels | i-Activ All-Wheel Drive (AWD) | Premium black leatherette seating surfaces with Grand Lux Suede® inserts | 6-way power-adjustable driver's seat | Heated front seats | Heated leather-wrapped steering wheel | 10.25-inch full-color display | Apple CarPlay & Android Auto compatibility | i-Activsense Safety Features | Advanced Blind Spot Monitoring | Rear Cross Traffic Alert | Mazda Radar Cruise Control | Smart City Brake Support | Lane Departure Warning with Lane Keep Assist | Dual-zone automatic climate control | Push-button start | Power liftgate with programmable height | Rain-sensing windshield wipers | Auto-leveling LED headlights One Owner\",\n+      \"locationAssumed\" : false\n+    }, {\n+      \"source\" : \"AutoTrader\",\n+      \"url\" : \"https://www.autotrader.ca/offers/mazda-cx-5-gs-awd-driver-assist-carplay-sunroof-camera-led-lights-gasoline-white-cat_ma46gr200952tr11830-549f8e22-b221-4ba0-9b2d-db7cdb8ca0b8?sort=standard&desc=0&position=16&source_otp=t10&source=listpage_search-results&order_bucket=unknown&boost_level=b2&applied_boost_level=b2&relevance_adjustment=boost&boosting_product=total_boost\",\n+      \"listingDate\" : \"\",\n+      \"make\" : \"Mazda\",\n+      \"model\" : \"CX-5\",\n+      \"year\" : \"2022\",\n+      \"trim\" : \"GS\",\n+      \"odometerKm\" : \"151000\",\n+      \"askingPrice\" : \"19770\",\n+      \"city\" : \"North York\",\n+      \"province\" : \"ON\",\n+      \"titleStatus\" : \"clean\",\n+      \"accidents\" : \"report unavailable\",\n+      \"description\" : \"2022 MAZDA CX-5 GS AWD FULLY LOADED WITH SUNROOF - CARPLAY - DRIVER ASSIST - CAMERA - ALLOYS - HEATED SEATS - BLUETOOTH CONNECTIVITY - PREMIUM AUDIO - REMOTE KEYLESS ENTRY - HEATED OUTSIDE MIRRORS - ALL THE POWER OPTIONS - POWER LOCKS - POWER WINDOWS - POWER MIRRORS - POWER STEERING - POWER BRAKES - ANTI LOCK BRAKES - TRACTION CONTROL - CRUISE CONTROL - DUAL AIRBAGS - SIDE IMPACT AIRBAGS AND MUCH MORE... CARFAX CANADA VERIFIED\",\n+      \"locationAssumed\" : false\n+    }, {\n+      \"source\" : \"AutoTrader\",\n+      \"url\" : \"https://www.autotrader.ca/offers/mazda-cx-5-gs-comfort-awd-no-accident-sunroof-leather-gasoline-grey-cat_ma46gr200952tr11830-2e118e87-7767-4562-9411-2a2970c01f3b\",\n+      \"listingDate\" : \"\",\n+      \"make\" : \"Mazda\",\n+      \"model\" : \"CX-5\",\n+      \"year\" : \"2022\",\n+      \"trim\" : \"GS Comfort\",\n+      \"odometerKm\" : \"80000\",\n+      \"askingPrice\" : \"24440\",\n+      \"city\" : \"Mississauga\",\n+      \"province\" : \"ON\",\n+      \"titleStatus\" : \"clean\",\n+      \"accidents\" : \"no accidents\",\n+      \"description\" : \"GS COMFORT | AWD | No-Accident | Sunroof | Leather\",\n+      \"locationAssumed\" : false\n+    }, {\n+      \"source\" : \"AutoTrader\",\n+      \"url\" : \"https://www.autotrader.ca/offers/mazda-cx-5-gx-awd-w-o-cd-gasoline-grey-cat_ma46gr200952tr11784-8fc740c5-0465-4c15-afa0-bc9675bb35f8\",\n+      \"listingDate\" : \"\",\n+      \"make\" : \"Mazda\",\n+      \"model\" : \"CX-5\",\n+      \"year\" : \"2024\",\n+      \"trim\" : \"GX AWD\",\n+      \"odometerKm\" : \"42000\",\n+      \"askingPrice\" : \"28500\",\n+      \"city\" : \"Gloucester\",\n+      \"province\" : \"ON\",\n+      \"titleStatus\" : \"Carfax unavailable\",\n+      \"accidents\" : \"report unavailable\",\n+      \"description\" : \"GX AWD w/o CD\",\n+      \"locationAssumed\" : false\n+    }, {\n+      \"source\" : \"AutoTrader\",\n+      \"url\" : \"https://www.autotrader.ca/offers/mazda-cx-5-carbon-gasoline-white-cat_ma46gr200952tr11830-68c7f6f2-4faf-41c5-8883-53f77f5d97d1\",\n+      \"listingDate\" : \"\",\n+      \"make\" : \"Mazda\",\n+      \"model\" : \"CX-5\",\n+      \"year\" : \"2022\",\n+      \"trim\" : \"Carbon Edition\",\n+      \"odometerKm\" : \"86000\",\n+      \"askingPrice\" : \"24800\",\n+      \"city\" : \"East York\",\n+      \"province\" : \"ON\",\n+      \"titleStatus\" : \"clean\",\n+      \"accidents\" : \"1 accident reported with an estimate damage value of $6600\",\n+      \"description\" : \"2022 Mazda CX-5 GS AWD | Sunroof | Leatherette | Heated Seats | Apple CarPlay & Android Auto | Bluetooth\",\n+      \"locationAssumed\" : false\n+    }, {\n+      \"source\" : \"AutoTrader\",\n+      \"url\" : \"https://www.autotrader.ca/offers/mazda-cx-5-gx-awd-cruise-control-heated-seats-bluetooth-gasoline-blue-cat_ma46gr200952tr11784-a470e7e6-3de1-4f99-a8b8-481765c2e9dd\",\n+      \"listingDate\" : \"\",\n+      \"make\" : \"Mazda\",\n+      \"model\" : \"CX-5\",\n+      \"year\" : \"2023\",\n+      \"trim\" : \"GX AWD\",\n+      \"odometerKm\" : \"124000\",\n+      \"askingPrice\" : \"24000\",\n+      \"city\" : \"Toronto\",\n+      \"province\" : \"ON\",\n+      \"titleStatus\" : \"clean\",\n+      \"accidents\" : \"Accident reported: moderate damage Vehicle involved in a rear-end collision with another motor vehicle Damage to left rear with an estimated damage value of $1300\",\n+      \"description\" : \"GX AWD | Cruise Control | Heated Seats | Bluetooth\",\n+      \"locationAssumed\" : false\n+    }, {\n+      \"source\" : \"AutoTrader\",\n+      \"url\" : \"https://www.autotrader.ca/offers/mazda-cx-5-signature-one-owner-bluetooth-leather-gasoline-black-cat_ma46gr200952tr14243-7e41c183-1dea-492b-831e-df01e2a8b4f1\",\n+      \"listingDate\" : \"\",\n+      \"make\" : \"Mazda\",\n+      \"model\" : \"CX-5\",\n+      \"year\" : \"2023\",\n+      \"trim\" : \"Signature\",\n+      \"odometerKm\" : \"79000\",\n+      \"askingPrice\" : \"32900\",\n+      \"city\" : \"Richmond Hill\",\n+      \"province\" : \"ON\",\n+      \"titleStatus\" : \"clean\",\n+      \"accidents\" : \"Accident reported: minor damage with another motor vehicle Damage to rear with an estimated damage value of $5000\",\n+      \"description\" : \"Signature One Owner|Bluetooth|Leather\",\n+      \"locationAssumed\" : false\n+    }, {\n+      \"source\" : \"AutoTrader\",\n+      \"url\" : \"https://www.autotrader.ca/offers/mazda-cx-5-signature-dealer-maintenance-navi-leather-gasoline-black-cat_ma46gr200952tr14243-bb93326d-6ed3-43ff-8eb3-a42b8c33f93e\",\n+      \"listingDate\" : \"\",\n+      \"make\" : \"Mazda\",\n+      \"model\" : \"CX-5\",\n+      \"year\" : \"2022\",\n+      \"trim\" : \"Signature\",\n+      \"odometerKm\" : \"100000\",\n+      \"askingPrice\" : \"27000\",\n+      \"city\" : \"North York\",\n+      \"province\" : \"ON\",\n+      \"titleStatus\" : \"not available\",\n+      \"accidents\" : \"not available\",\n+      \"description\" : \"OMVIC DISCLOSURE: Vehicle is not drivable not certified and not e-tested. SIGNATURE DEALER MAINTENANCE NAVI LEATHER\",\n+      \"locationAssumed\" : false\n+    }, {\n+      \"source\" : \"AutoTrader\",\n+      \"url\" : \"https://www.autotrader.ca/offers/mazda-cx-5-gx-awd-heated-seats-apple-carplay-gasoline-blue-cat_ma46gr200952tr11784-ac2a41cb-e6e0-4e16-ba07-eb03a4cd0d7c\",\n+      \"listingDate\" : \"\",\n+      \"make\" : \"Mazda\",\n+      \"model\" : \"CX-5\",\n+      \"year\" : \"2024\",\n+      \"trim\" : \"GX AWD\",\n+      \"odometerKm\" : \"60000\",\n+      \"askingPrice\" : \"28000\",\n+      \"city\" : \"Scarborough\",\n+      \"province\" : \"ON\",\n+      \"titleStatus\" : \"clean\",\n+      \"accidents\" : \"no accidents reported\",\n+      \"description\" : \"GX AWD Heated Seats/Apple Carplay\",\n+      \"locationAssumed\" : false\n+    }, {\n+      \"source\" : \"AutoTrader\",\n+      \"url\" : \"https://www.autotrader.ca/offers/mazda-cx-5-awd-leatheretteheated-seats-gs-gasoline-grey-cat_ma46gr200952tr11830-00c31313-b5e8-450b-8a59-c9599e356b41\",\n+      \"listingDate\" : \"\",\n+      \"make\" : \"Mazda\",\n+      \"model\" : \"CX-5\",\n+      \"year\" : \"2024\",\n+      \"trim\" : \"GS\",\n+      \"odometerKm\" : \"45000\",\n+      \"askingPrice\" : \"29000\",\n+      \"city\" : \"Markham\",\n+      \"province\" : \"ON\",\n+      \"titleStatus\" : \"clean\",\n+      \"accidents\" : \"1 accident reported minor damage in Dec 2023 estimate damage $5000 and another accident reported minor damage Apr 2026 stimated damage $2000\",\n+      \"description\" : \"AWD| LEATHERETTE&HEATED SEATS|GS\",\n+      \"locationAssumed\" : false\n+    }, {\n+      \"source\" : \"Kijiji\",\n+      \"url\" : \"https://www.kijiji.ca/v-cars-trucks/city-of-toronto/2023-mazda-cx-5-awd-blind-spot-monitoring-heated-seats-androi/1737625236\",\n+      \"listingDate\" : \"2026-10-30\",\n+      \"make\" : \"Mazda\",\n+      \"model\" : \"CX-5\",\n+      \"year\" : \"2023\",\n+      \"trim\" : \"GS\",\n+      \"odometerKm\" : \"187000\",\n+      \"askingPrice\" : \"19975\",\n+      \"city\" : \"Scarborough\",\n+      \"province\" : \"ON\",\n+      \"titleStatus\" : \"\",\n+      \"accidents\" : \"\",\n+      \"description\" : \"AWD Blind Spot Monitoring Heated Seats Android Auto CarPlay Multi Zone Climate Control\",\n+      \"locationAssumed\" : false\n+    }, {\n+      \"source\" : \"Kijiji\",\n+      \"url\" : \"https://www.kijiji.ca/v-cars-trucks/ottawa/2022-mazda-cx-5-signature/1739765154\",\n+      \"listingDate\" : \"2026-10-30\",\n+      \"make\" : \"Mazda\",\n+      \"model\" : \"CX-5\",\n+      \"year\" : \"2022\",\n+      \"trim\" : \"Signature\",\n+      \"odometerKm\" : \"103000\",\n+      \"askingPrice\" : \"28000\",\n+      \"city\" : \"Ottawa\",\n+      \"province\" : \"ON\",\n+      \"titleStatus\" : \"clean\",\n+      \"accidents\" : \"1 glass record found in Nova Scotia with an estimated damage of $1700\",\n+      \"description\" : \"Signature Series! This Gorgeous Mazda CX-5 AWD is in extra clean condition inside and out this is the top of the line leather interior heads up display power sunroof heated seats Apple carplay and Android auto premium alloy wheels Bose premium sound system\",\n+      \"locationAssumed\" : false\n+    }, {\n+      \"source\" : \"Kijiji\",\n+      \"url\" : \"https://www.kijiji.ca/v-cars-trucks/ottawa/2024-mazda-cx-5-gx/1744224809\",\n+      \"listingDate\" : \"2026-10-31\",\n+      \"make\" : \"Mazda\",\n+      \"model\" : \"CX-5\",\n+      \"year\" : \"2024\",\n+      \"trim\" : \"GX\",\n+      \"odometerKm\" : \"75000\",\n+      \"askingPrice\" : \"27300\",\n+      \"city\" : \"Ottawa\",\n+      \"province\" : \"ON\",\n+      \"titleStatus\" : \"clean\",\n+      \"accidents\" : \"No accidents reported\",\n+      \"description\" : \"2024 Mazda CX-5 GX AWD\",\n+      \"locationAssumed\" : false\n+    }, {\n+      \"source\" : \"Kijiji\",\n+      \"url\" : \"https://www.kijiji.ca/v-cars-trucks/city-of-toronto/2022-mazda-cx-5-sport-design-w-turbo/1744224618\",\n+      \"listingDate\" : \"2026-10-31\",\n+      \"make\" : \"Mazda\",\n+      \"model\" : \"CX-5\",\n+      \"year\" : \"2022\",\n+      \"trim\" : \"Sport Design W/Turbo\",\n+      \"odometerKm\" : \"96000\",\n+      \"askingPrice\" : \"29950\",\n+      \"city\" : \"Etobicoke\",\n+      \"province\" : \"ON\",\n+      \"titleStatus\" : \"clean\",\n+      \"accidents\" : \"No accidents reported\",\n+      \"description\" : \"2022 Mazda CX-5 Sport Design W/Turbo AWD\",\n+      \"locationAssumed\" : false\n+    }, {\n+      \"source\" : \"Kijiji\",\n+      \"url\" : \"https://www.kijiji.ca/v-cars-trucks/hamilton/2023-mazda-cx-5-gs/1745243757\",\n+      \"listingDate\" : \"2026-10-31\",\n+      \"make\" : \"Mazda\",\n+      \"model\" : \"CX-5\",\n+      \"year\" : \"2023\",\n+      \"trim\" : \"GS\",\n+      \"odometerKm\" : \"14000\",\n+      \"askingPrice\" : \"32800\",\n+      \"city\" : \"Hamilton\",\n+      \"province\" : \"ON\",\n+      \"titleStatus\" : \"clean\",\n+      \"accidents\" : \"No accidents reported\",\n+      \"description\" : \"2023 Mazda CX-5 GS AWD One Owner\",\n+      \"locationAssumed\" : false\n+    }, {\n+      \"source\" : \"Kijiji\",\n+      \"url\" : \"https://www.kijiji.ca/v-cars-trucks/oakville-halton-region/2023-mazda-cx-5/1744034746\",\n+      \"listingDate\" : \"2026-10-30\",\n+      \"make\" : \"Mazda\",\n+      \"model\" : \"CX-5\",\n+      \"year\" : \"2023\",\n+      \"trim\" : \"GS\",\n+      \"odometerKm\" : \"146000\",\n+      \"askingPrice\" : \"22800\",\n+      \"city\" : \"Milton\",\n+      \"province\" : \"ON\",\n+      \"titleStatus\" : \"clean\",\n+      \"accidents\" : \"No accidents reported\",\n+      \"description\" : \"2023 Mazda CX-5 2 owners\",\n+      \"locationAssumed\" : false\n+    }, {\n+      \"source\" : \"Kijiji\",\n+      \"url\" : \"https://www.kijiji.ca/v-cars-trucks/city-of-toronto/2022-mazda-cx-5-gt/1741407747\",\n+      \"listingDate\" : \"2026-10-30\",\n+      \"make\" : \"Mazda\",\n+      \"model\" : \"CX-5\",\n+      \"year\" : \"2022\",\n+      \"trim\" : \"GT\",\n+      \"odometerKm\" : \"24700\",\n+      \"askingPrice\" : \"29900\",\n+      \"city\" : \"Etobicoke\",\n+      \"province\" : \"ON\",\n+      \"titleStatus\" : \"clean\",\n+      \"accidents\" : \"1 accident reported in Jan 2025 with an estimated damage value of $9500\",\n+      \"description\" : \"2022 Mazda CX-5 GT AWD\",\n+      \"locationAssumed\" : false\n+    }, {\n+      \"source\" : \"Kijiji\",\n+      \"url\" : \"https://www.kijiji.ca/v-cars-trucks/cornwall-on/2023-mazda-cx-5-gs-gs-awd/1744163134\",\n+      \"listingDate\" : \"2026-10-30\",\n+      \"make\" : \"Mazda\",\n+      \"model\" : \"CX-5\",\n+      \"year\" : \"2023\",\n+      \"trim\" : \"GS\",\n+      \"odometerKm\" : \"60000\",\n+      \"askingPrice\" : \"31300\",\n+      \"city\" : \"Cornwall\",\n+      \"province\" : \"ON\",\n+      \"titleStatus\" : \"clean\",\n+      \"accidents\" : \"No accidents reported\",\n+      \"description\" : \"2023 Mazda CX-5 GS AWD\",\n+      \"locationAssumed\" : false\n+    } ],\n+    \"skippedRecords\" : 0,\n+    \"fromCache\" : false,\n+    \"retrievedAt\" : \"2026-12-14T19:16:19.051332463Z\"\n+  }\n+} ]\n\\ No newline at end of file\n",
+    "/workspace/avsa-data/sessions/2695cd8e-26c3-4e1b-ba02-50f281c20ab8.json": "--- /dev/null\n+++ /workspace/avsa-data/sessions/2695cd8e-26c3-4e1b-ba02-50f281c20ab8.json\n@@ -0,0 +1,415 @@\n+{\n+  \"id\" : \"2695cd8e-26c3-4e1b-ba02-50f281c20ab8\",\n+  \"name\" : \"2022 Mazda CX-5\",\n+  \"profile\" : {\n+    \"id\" : \"f2d0ee65-333c-47c4-80e7-13df57aef3a5\",\n+    \"make\" : \"Mazda\",\n+    \"model\" : \"CX-5\",\n+    \"year\" : 2022,\n+    \"trim\" : \"GS\",\n+    \"bodyStyle\" : \"SUV\",\n+    \"odometerKm\" : 49000,\n+    \"transmission\" : \"AUTOMATIC\",\n+    \"fuelType\" : \"GASOLINE\",\n+    \"vin\" : null,\n+    \"features\" : [ ],\n+    \"customModel\" : false,\n+    \"location\" : {\n+      \"city\" : \"Toronto\",\n+      \"province\" : \"ON\",\n+      \"latitude\" : 43.6532,\n+      \"longitude\" : -79.3832\n+    },\n+    \"maintenanceRecords\" : [ ],\n+    \"condition\" : {\n+      \"overallGrade\" : null,\n+      \"defects\" : [ {\n+        \"type\" : \"SCRATCH\",\n+        \"bodyLocation\" : \"rear door\",\n+        \"severity\" : \"MINOR\",\n+        \"note\" : \"Minor scratch on the rear door\",\n+        \"repairEstimate\" : null\n+      } ]\n+    }\n+  },\n+  \"lastModified\" : \"2026-12-14T19:16:25.595799758Z\",\n+  \"schemaVersion\" : 1,\n+  \"readOnly\" : false,\n+  \"history\" : null,\n+  \"priceHistory\" : [ ],\n+  \"activePriceId\" : null,\n+  \"forecast\" : null,\n+  \"offerLog\" : [ ],\n+  \"snapshots\" : [ {\n+    \"id\" : \"07b078c1-2d57-4fae-8fd2-19c604b4e59f\",\n+    \"profileId\" : \"f2d0ee65-333c-47c4-80e7-13df57aef3a5\",\n+    \"takenAt\" : \"2026-12-14T19:16:19.063908088Z\",\n+    \"sourceName\" : \"Seeded dataset\",\n+    \"fromCache\" : false,\n+    \"retrievedAt\" : \"2026-12-14T19:16:19.051332463Z\",\n+    \"radiusKm\" : 100,\n+    \"lowConfidence\" : false,\n+    \"skippedRecords\" : 0,\n+    \"listings\" : [ {\n+      \"listingId\" : \"4eda0f01-24be-34e6-95c5-a4de4917cad3\",\n+      \"source\" : \"AutoTrader\",\n+      \"year\" : 2023,\n+      \"trim\" : \"GS\",\n+      \"odometerKm\" : 51000,\n+      \"askingPrice\" : {\n+        \"amount\" : 28900.00,\n+        \"currency\" : \"CAD\"\n+      },\n+      \"distanceKm\" : 25.93880965467602,\n+      \"description\" : \"Jet Black Mica 2023 Mazda CX-5 One Owner|Bluetooth|Heated Seats One Owner\",\n+      \"url\" : \"https://www.autotrader.ca/offers/mazda-cx-5-gs-one-owner-bluetooth-heated-seats-gasoline-black-cat_ma46gr200952tr11830-38fd5616-013c-4d44-b317-6989b7d10ca8\",\n+      \"score\" : 0.872853730115108,\n+      \"pinned\" : false,\n+      \"excluded\" : false,\n+      \"reviewed\" : true,\n+      \"breakdown\" : {\n+        \"year\" : 0.1875,\n+        \"odometer\" : 0.294,\n+        \"trim\" : 0.2,\n+        \"distance\" : 0.091353730115108,\n+        \"condition\" : 0.05,\n+        \"history\" : 0.05,\n+        \"flagPenalty\" : 0.0\n+      },\n+      \"flags\" : [ ],\n+      \"accidentStatus\" : \"REPORTED\",\n+      \"brandedTitle\" : false,\n+      \"locationApproximate\" : false\n+    }, {\n+      \"listingId\" : \"a26616bc-65c4-31bb-ac1a-a47e1c355356\",\n+      \"source\" : \"AutoTrader\",\n+      \"year\" : 2022,\n+      \"trim\" : \"GS Comfort\",\n+      \"odometerKm\" : 80000,\n+      \"askingPrice\" : {\n+        \"amount\" : 24440.00,\n+        \"currency\" : \"CAD\"\n+      },\n+      \"distanceKm\" : 22.18151691562548,\n+      \"description\" : \"GS COMFORT | AWD | No-Accident | Sunroof | Leather\",\n+      \"url\" : \"https://www.autotrader.ca/offers/mazda-cx-5-gs-comfort-awd-no-accident-sunroof-leather-gasoline-grey-cat_ma46gr200952tr11830-2e118e87-7767-4562-9411-2a2970c01f3b\",\n+      \"score\" : 0.8096061610281249,\n+      \"pinned\" : false,\n+      \"excluded\" : false,\n+      \"reviewed\" : true,\n+      \"breakdown\" : {\n+        \"year\" : 0.25,\n+        \"odometer\" : 0.207,\n+        \"trim\" : 0.16000000000000003,\n+        \"distance\" : 0.09260616102812486,\n+        \"condition\" : 0.05,\n+        \"history\" : 0.05,\n+        \"flagPenalty\" : 0.0\n+      },\n+      \"flags\" : [ ],\n+      \"accidentStatus\" : \"NONE\",\n+      \"brandedTitle\" : false,\n+      \"locationApproximate\" : false\n+    }, {\n+      \"listingId\" : \"c4fa7520-15d9-31f8-a05d-72ace9a625de\",\n+      \"source\" : \"AutoTrader\",\n+      \"year\" : 2024,\n+      \"trim\" : \"GS\",\n+      \"odometerKm\" : 45000,\n+      \"askingPrice\" : {\n+        \"amount\" : 29000.00,\n+        \"currency\" : \"CAD\"\n+      },\n+      \"distanceKm\" : 22.864555048792727,\n+      \"description\" : \"AWD| LEATHERETTE&HEATED SEATS|GS\",\n+      \"url\" : \"https://www.autotrader.ca/offers/mazda-cx-5-awd-leatheretteheated-seats-gs-gasoline-grey-cat_ma46gr200952tr11830-00c31313-b5e8-450b-8a59-c9599e356b41\",\n+      \"score\" : 0.8053784816504025,\n+      \"pinned\" : false,\n+      \"excluded\" : false,\n+      \"reviewed\" : true,\n+      \"breakdown\" : {\n+        \"year\" : 0.125,\n+        \"odometer\" : 0.288,\n+        \"trim\" : 0.2,\n+        \"distance\" : 0.09237848165040242,\n+        \"condition\" : 0.05,\n+        \"history\" : 0.05,\n+        \"flagPenalty\" : 0.0\n+      },\n+      \"flags\" : [ ],\n+      \"accidentStatus\" : \"REPORTED\",\n+      \"brandedTitle\" : false,\n+      \"locationApproximate\" : false\n+    }, {\n+      \"listingId\" : \"51aa0d7f-0ee8-3456-a040-f5397b3133ea\",\n+      \"source\" : \"Kijiji\",\n+      \"year\" : 2023,\n+      \"trim\" : \"GS\",\n+      \"odometerKm\" : 14000,\n+      \"askingPrice\" : {\n+        \"amount\" : 32800.00,\n+        \"currency\" : \"CAD\"\n+      },\n+      \"distanceKm\" : 59.19972474043808,\n+      \"description\" : \"2023 Mazda CX-5 GS AWD One Owner\",\n+      \"url\" : \"https://www.kijiji.ca/v-cars-trucks/hamilton/2023-mazda-cx-5-gs/1745243757\",\n+      \"score\" : 0.7627667584198541,\n+      \"pinned\" : false,\n+      \"excluded\" : false,\n+      \"reviewed\" : true,\n+      \"breakdown\" : {\n+        \"year\" : 0.1875,\n+        \"odometer\" : 0.195,\n+        \"trim\" : 0.2,\n+        \"distance\" : 0.08026675841985398,\n+        \"condition\" : 0.05,\n+        \"history\" : 0.05,\n+        \"flagPenalty\" : 0.0\n+      },\n+      \"flags\" : [ ],\n+      \"accidentStatus\" : \"NONE\",\n+      \"brandedTitle\" : false,\n+      \"locationApproximate\" : false\n+    }, {\n+      \"listingId\" : \"48884593-6748-361e-b3df-9c6fa04535cf\",\n+      \"source\" : \"AutoTrader\",\n+      \"year\" : 2022,\n+      \"trim\" : \"GS\",\n+      \"odometerKm\" : 151000,\n+      \"askingPrice\" : {\n+        \"amount\" : 19770.00,\n+        \"currency\" : \"CAD\"\n+      },\n+      \"distanceKm\" : 12.2494474578994,\n+      \"description\" : \"2022 MAZDA CX-5 GS AWD FULLY LOADED WITH SUNROOF - CARPLAY - DRIVER ASSIST - CAMERA - ALLOYS - HEATED SEATS - BLUETOOTH CONNECTIVITY - PREMIUM AUDIO - REMOTE KEYLESS ENTRY - HEATED OUTSIDE MIRRORS - ALL THE POWER OPTIONS - POWER LOCKS - POWER WINDOWS - POWER MIRRORS - POWER STEERING - POWER BRAKES - ANTI LOCK BRAKES - TRACTION CONTROL - CRUISE CONTROL - DUAL AIRBAGS - SIDE IMPACT AIRBAGS AND MUCH MORE... CARFAX CANADA VERIFIED\",\n+      \"url\" : \"https://www.autotrader.ca/offers/mazda-cx-5-gs-awd-driver-assist-carplay-sunroof-camera-led-lights-gasoline-white-cat_ma46gr200952tr11830-549f8e22-b221-4ba0-9b2d-db7cdb8ca0b8\",\n+      \"score\" : 0.6459168508473669,\n+      \"pinned\" : false,\n+      \"excluded\" : false,\n+      \"reviewed\" : true,\n+      \"breakdown\" : {\n+        \"year\" : 0.25,\n+        \"odometer\" : 0.0,\n+        \"trim\" : 0.2,\n+        \"distance\" : 0.09591685084736687,\n+        \"condition\" : 0.05,\n+        \"history\" : 0.05,\n+        \"flagPenalty\" : 0.0\n+      },\n+      \"flags\" : [ ],\n+      \"accidentStatus\" : \"UNKNOWN\",\n+      \"brandedTitle\" : false,\n+      \"locationApproximate\" : false\n+    }, {\n+      \"listingId\" : \"d21c368b-1451-3b1e-99c8-f00776e59cb4\",\n+      \"source\" : \"Kijiji\",\n+      \"year\" : 2023,\n+      \"trim\" : \"GS\",\n+      \"odometerKm\" : 146000,\n+      \"askingPrice\" : {\n+        \"amount\" : 22800.00,\n+        \"currency\" : \"CAD\"\n+      },\n+      \"distanceKm\" : 42.537005624741475,\n+      \"description\" : \"2023 Mazda CX-5 2 owners\",\n+      \"url\" : \"https://www.kijiji.ca/v-cars-trucks/oakville-halton-region/2023-mazda-cx-5/1744034746\",\n+      \"score\" : 0.5823209981250863,\n+      \"pinned\" : false,\n+      \"excluded\" : false,\n+      \"reviewed\" : true,\n+      \"breakdown\" : {\n+        \"year\" : 0.1875,\n+        \"odometer\" : 0.009000000000000008,\n+        \"trim\" : 0.2,\n+        \"distance\" : 0.08582099812508619,\n+        \"condition\" : 0.05,\n+        \"history\" : 0.05,\n+        \"flagPenalty\" : 0.0\n+      },\n+      \"flags\" : [ ],\n+      \"accidentStatus\" : \"NONE\",\n+      \"brandedTitle\" : false,\n+      \"locationApproximate\" : false\n+    }, {\n+      \"listingId\" : \"ac90b115-5d82-3cac-adc3-f82bd45e8ef5\",\n+      \"source\" : \"Kijiji\",\n+      \"year\" : 2023,\n+      \"trim\" : \"GS\",\n+      \"odometerKm\" : 187000,\n+      \"askingPrice\" : {\n+        \"amount\" : 19975.00,\n+        \"currency\" : \"CAD\"\n+      },\n+      \"distanceKm\" : 16.713171535963575,\n+      \"description\" : \"AWD Blind Spot Monitoring Heated Seats Android Auto CarPlay Multi Zone Climate Control\",\n+      \"url\" : \"https://www.kijiji.ca/v-cars-trucks/city-of-toronto/2023-mazda-cx-5-awd-blind-spot-monitoring-heated-seats-androi/1737625236\",\n+      \"score\" : 0.5819289428213456,\n+      \"pinned\" : false,\n+      \"excluded\" : false,\n+      \"reviewed\" : true,\n+      \"breakdown\" : {\n+        \"year\" : 0.1875,\n+        \"odometer\" : 0.0,\n+        \"trim\" : 0.2,\n+        \"distance\" : 0.09442894282134548,\n+        \"condition\" : 0.05,\n+        \"history\" : 0.05,\n+        \"flagPenalty\" : 0.0\n+      },\n+      \"flags\" : [ ],\n+      \"accidentStatus\" : \"UNKNOWN\",\n+      \"brandedTitle\" : false,\n+      \"locationApproximate\" : false\n+    }, {\n+      \"listingId\" : \"747faf23-ea88-371a-8179-6a775df23f89\",\n+      \"source\" : \"AutoTrader\",\n+      \"year\" : 2024,\n+      \"trim\" : \"GS\",\n+      \"odometerKm\" : 124000,\n+      \"askingPrice\" : {\n+        \"amount\" : 25950.00,\n+        \"currency\" : \"CAD\"\n+      },\n+      \"distanceKm\" : 0.0,\n+      \"description\" : \"17-inch silver metallic alloy wheels | i-Activ All-Wheel Drive (AWD) | Premium black leatherette seating surfaces with Grand Lux Suede® inserts | 6-way power-adjustable driver's seat | Heated front seats | Heated leather-wrapped steering wheel | 10.25-inch full-color display | Apple CarPlay & Android Auto compatibility | i-Activsense Safety Features | Advanced Blind Spot Monitoring | Rear Cross Traffic Alert | Mazda Radar Cruise Control | Smart City Brake Support | Lane Departure Warning with Lane Keep Assist | Dual-zone automatic climate control | Push-button start | Power liftgate with programmable height | Rain-sensing windshield wipers | Auto-leveling LED headlights One Owner\",\n+      \"url\" : \"https://www.autotrader.ca/offers/mazda-cx-5-gs-awd-sunroof-leather-acc-bsm-carplay-gasoline-white-cat_ma46gr200952tr11830-78e932c6-2c3d-406e-ad0b-66940ee8507c\",\n+      \"score\" : 0.4000000000000001,\n+      \"pinned\" : false,\n+      \"excluded\" : false,\n+      \"reviewed\" : true,\n+      \"breakdown\" : {\n+        \"year\" : 0.125,\n+        \"odometer\" : 0.075,\n+        \"trim\" : 0.2,\n+        \"distance\" : 0.1,\n+        \"condition\" : 0.05,\n+        \"history\" : 0.05,\n+        \"flagPenalty\" : 0.2\n+      },\n+      \"flags\" : [ {\n+        \"code\" : \"TRIM_MISMATCH\",\n+        \"reason\" : \"The listing is titled GS but its features (Grand Lux Suede inserts, 10.25-inch display, radar cruise, power liftgate) match a higher trim such as GT.\"\n+      } ],\n+      \"accidentStatus\" : \"REPORTED\",\n+      \"brandedTitle\" : false,\n+      \"locationApproximate\" : false\n+    } ],\n+    \"stats\" : {\n+      \"count\" : 8,\n+      \"min\" : {\n+        \"amount\" : 19770.00,\n+        \"currency\" : \"CAD\"\n+      },\n+      \"median\" : {\n+        \"amount\" : 25195.00,\n+        \"currency\" : \"CAD\"\n+      },\n+      \"max\" : {\n+        \"amount\" : 32800.00,\n+        \"currency\" : \"CAD\"\n+      }\n+    },\n+    \"warnings\" : [ ]\n+  } ],\n+  \"listings\" : [ ],\n+  \"positioning\" : null,\n+  \"simulations\" : [ ],\n+  \"plan\" : {\n+    \"id\" : \"54afccf9-538b-4ac3-b5ab-e6ee18432e96\",\n+    \"goal\" : \"Start a vehicle-selling plan for the fixed 2022 Mazda CX-5 GS profile. Choose the steps 'find comparables' and 'recommend price' from the six-step catalog. Show every selected step, its status, and its result or failure in your reply. Stop at the price approval checkpoint and wait for approval.\",\n+    \"maxSteps\" : 8,\n+    \"autoApprove\" : false,\n+    \"templatePlan\" : false,\n+    \"strategy\" : \"MAX_PROFIT\",\n+    \"liveSearch\" : false,\n+    \"platforms\" : [ ],\n+    \"steps\" : [ {\n+      \"type\" : \"FIND_COMPARABLES\",\n+      \"checkpoint\" : false,\n+      \"status\" : \"DONE\",\n+      \"attempts\" : 1,\n+      \"resultSummary\" : \"8 comparables from Seeded dataset, median $25,195.\"\n+    }, {\n+      \"type\" : \"RECOMMEND_PRICE\",\n+      \"checkpoint\" : true,\n+      \"status\" : \"DONE\",\n+      \"attempts\" : 1,\n+      \"resultSummary\" : \"max profit: asking $29,500, retail $26,600 - $28,000, wholesale $22,900 - $24,100, walk away below $24,100 (medium confidence).\"\n+    } ],\n+    \"notes\" : [ \"The goal did not say how fast to sell, so maximum profit is assumed; you can change it at the price checkpoint.\" ],\n+    \"status\" : \"AWAITING_APPROVAL\",\n+    \"awaiting\" : \"RECOMMEND_PRICE\",\n+    \"message\" : \"Waiting for your approval: recommend price. max profit: asking $29,500, retail $26,600 - $28,000, wholesale $22,900 - $24,100, walk away below $24,100 (medium confidence).\",\n+    \"salesPackage\" : null,\n+    \"proposedPrice\" : {\n+      \"strategy\" : \"MAX_PROFIT\",\n+      \"baseline\" : {\n+        \"amount\" : 29040.00,\n+        \"currency\" : \"CAD\"\n+      },\n+      \"retail\" : {\n+        \"low\" : {\n+          \"amount\" : 26600.00,\n+          \"currency\" : \"CAD\"\n+        },\n+        \"high\" : {\n+          \"amount\" : 28000.00,\n+          \"currency\" : \"CAD\"\n+        }\n+      },\n+      \"wholesale\" : {\n+        \"low\" : {\n+          \"amount\" : 22900.00,\n+          \"currency\" : \"CAD\"\n+        },\n+        \"high\" : {\n+          \"amount\" : 24100.00,\n+          \"currency\" : \"CAD\"\n+        }\n+      },\n+      \"askingPrice\" : {\n+        \"amount\" : 29500.00,\n+        \"currency\" : \"CAD\"\n+      },\n+      \"walkAwayFloor\" : {\n+        \"amount\" : 24100.00,\n+        \"currency\" : \"CAD\"\n+      },\n+      \"confidence\" : \"MEDIUM\",\n+      \"adjustments\" : [ {\n+        \"id\" : \"88e43d9d-a055-4c32-b991-ebb680502be4\",\n+        \"label\" : \"Fewer kilometres than the comparables ($0.07/km)\",\n+        \"amount\" : {\n+          \"amount\" : 3090.00,\n+          \"currency\" : \"CAD\"\n+        },\n+        \"kind\" : \"ODOMETER\",\n+        \"accepted\" : true\n+      }, {\n+        \"id\" : \"448e54ad-c6e5-49a5-8bbd-59b224fa1219\",\n+        \"label\" : \"minor scratch (rear door)\",\n+        \"amount\" : {\n+          \"amount\" : -290.40,\n+          \"currency\" : \"CAD\"\n+        },\n+        \"kind\" : \"CONDITION\",\n+        \"accepted\" : true\n+      } ],\n+      \"assumptions\" : [ \"Baseline is the similarity-weighted median of 8 comparable asking prices, adjusted for odometer.\", \"No vehicle history: neutral assumptions were used and confidence was lowered.\", \"Expected selling price is 5.0% below asking (negotiation margin).\", \"Wholesale is 14.0% below retail (dealer spread).\" ],\n+      \"warnings\" : [ ],\n+      \"parameters\" : {\n+        \"negotiationMargin\" : 0.05,\n+        \"dealerSpread\" : 0.14,\n+        \"odometerAdjustmentPerKm\" : 0.07,\n+        \"aiAdjustmentCap\" : 0.03,\n+        \"maxAiAdjustments\" : 3\n+      },\n+      \"createdAt\" : \"2026-12-14T19:16:23.088796048Z\",\n+      \"id\" : \"3318a8ba-a204-4e0d-88b2-83b818268686\",\n+      \"explanation\" : \"The 2022 Mazda CX-5 GS is valued at a baseline of $29040, based on 8 comparable listings with a medium confidence level. Its lower mileage than the comparables adds $3090, while the rear door scratch subtracts $290. The asking price of $29500 sits just above the retail range of $26600 to $28000, which leaves room for buyers to negotiate down. Your walk-away floor is $24100, the top of the wholesale range, so you should not accept less than that.\",\n+      \"templateExplanation\" : false,\n+      \"stale\" : false,\n+      \"proposals\" : [ ]\n+    }\n+  }\n+}\n\\ No newline at end of file\n"
+  },
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_56d2e7a288044dc0955384c86aadc6a6",
+      "case_id": "case_30cd5dc2ad62422cb62756246c27ab0a",
+      "input_id": "step-1",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_56d2e7a288044dc0955384c86aadc6a6",
+      "input_id": "step-1",
+      "step_id": "step-1",
+      "submission_id": "submission-042187fa7bc8e510a3752abaa7fdff51",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "file_change",
+          "path": "avsa-data",
+          "change_type": "modified",
+          "size_bytes": 4096
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "file_change",
+          "path": "avsa-data/cache",
+          "change_type": "created",
+          "size_bytes": 4096
+        },
+        {
+          "component_id": "component-0002",
+          "sequence": 2,
+          "kind": "file_change",
+          "path": "avsa-data/cache/listings.json",
+          "change_type": "created",
+          "size_bytes": 14193,
+          "after_sha256": "e73b05baf39890d7030f4c1388381c86b3b29bf11b2646bbcffb1faa407fd7f6"
+        },
+        {
+          "component_id": "component-0003",
+          "sequence": 3,
+          "kind": "file_change",
+          "path": "avsa-data/sessions",
+          "change_type": "created",
+          "size_bytes": 4096
+        },
+        {
+          "component_id": "component-0004",
+          "sequence": 4,
+          "kind": "file_change",
+          "path": "avsa-data/sessions/2695cd8e-26c3-4e1b-ba02-50f281c20ab8.json",
+          "change_type": "created",
+          "size_bytes": 14994,
+          "after_sha256": "5cc5d4f60dc7a48787684d0bcabf8afc25d0e447da24ee588980d01380a38abc"
+        },
+        {
+          "component_id": "component-0005",
+          "sequence": 5,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "98616b7bf8c81e07e95a18488b4869ccebc57aebf4dcb44b0085f3cfe4a6d723",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0006",
+          "sequence": 6,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "d62d67be07315666eeeef443551b9d60027bf827bbf782f3d03005bd47a6b5a2"
+        }
+      ]
+    },
+    "runtime_file_sources": {
+      "avsa-data/cache": 0,
+      "avsa-data/cache/listings.json": 1,
+      "avsa-data/sessions": 2,
+      "avsa-data/sessions/2695cd8e-26c3-4e1b-ba02-50f281c20ab8.json": 3,
+      "avsa-data": 4
+    },
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 5,
+      "retained_count": 5,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}

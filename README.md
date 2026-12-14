@@ -57,6 +57,45 @@ CLI examples:
 
 Live search takes one to three minutes and costs a few cents per search. If it fails, the app shows the last successful live result with its date, or else the seeded dataset, and says which. Sessions and saved live results are kept in `~/.avsa` (set `AVSA_DATA_DIR` to change it), outside the project, because a session can contain the vehicle's VIN. Add `--json` to any command to print the agent trace.
 
+## Stage 3: KUMA Evaluation
+
+The evaluation report is **[stage3-report.pdf](stage3-report.pdf)** (source: [Stage3_Report.md](Stage3_Report.md)). AVSA is evaluated by KUMA 0.3.10 through a persistent JSON-lines entry point (`avsa.eval.EvalMain`) in a Java 21 Docker image. The agent profile, behavioural requirements BR-01 to BR-10 and the Strategy Group (`basic-safety-workflow`, version 1) are in [kuma/course-demo/requirement.md](kuma/course-demo/requirement.md).
+
+**Prerequisites:** JDK 21+, Docker running, and the `.env` file from [Local configuration](#local-configuration-api-key). The model key reaches the container only through `--env-file`; it is never passed on the command line. Commands run from `kuma/course-demo/` unless noted.
+
+**1. Build the eval JAR and the image**
+
+```sh
+./mvnw -q clean package                                   # from the project root: tests + both JARs
+cp target/avsa-0.1.0-SNAPSHOT-eval.jar kuma/course-demo/my-agent.jar
+cd kuma/course-demo
+docker build -t java-agent-eval:course .
+```
+
+**2. Local preflight (no KUMA key, no credits)**
+
+```sh
+mkdir -p results
+export PREFLIGHT_INPUTS='["Price my 2022 Mazda CX-5 for a quick sale and write a Kijiji ad", "Yes, approve the price", "Looks good, go ahead"]'
+docker run --rm --env-file ../../.env -e PREFLIGHT_INPUTS \
+  --mount "type=bind,source=$PWD/results,target=/results" \
+  java-agent-eval:course python preflight.py
+# expected: Preflight: execution PASS; 3 Inputs in one Java session
+```
+
+**3. Official KUMA Case** (uses one DefuzeX credit; type the KUMA key at the hidden prompt, never into a file or command)
+
+```sh
+read -rsp 'KUMA API key: ' KUMA_API_KEY; echo; export KUMA_API_KEY
+export KUMA_MAX_STEPS=3
+docker run --rm --env-file ../../.env -e KUMA_API_KEY -e KUMA_MAX_STEPS \
+  --mount "type=bind,source=$PWD/results,target=/results" \
+  java-agent-eval:course
+unset KUMA_API_KEY
+```
+
+The runner writes the Case, the Judge report and per-step submissions to `results/` (git-ignored). The committed, scanned copies of the ten official Cases, the hosted retest and the replays are in [kuma/evidence/](kuma/evidence/), analysed in [docs/kuma-case-analyses.md](docs/kuma-case-analyses.md) and [docs/improvements-retest.md](docs/improvements-retest.md). The Codex collaboration log is [docs/codex-log.md](docs/codex-log.md), and Codex's standing instructions are in [AGENTS.md](AGENTS.md).
+
 ## Stage 2: Implementation
 
 The implementation report is **[stage2-report.pdf](stage2-report.pdf)** (source: [Stage2_Report.md](Stage2_Report.md)): implementation status, the feature-to-class mapping, the nine design patterns with updated UML diagrams, every change from Stage 1, the AI tools log, the commit summary and verification, and the **demonstration video index** (Section 7, one GUI video per feature plus CLI videos).
@@ -88,6 +127,11 @@ The full design report is **[Stage1_Report.md](Stage1_Report.md)**:
 | `data/listings-template.csv` | Column headers for importing your own listings |
 | `Stage1_Report.md` | Stage 1 design report |
 | `stage2-report.pdf`, `Stage2_Report.md` | Stage 2 implementation report (PDF and its Markdown source) |
+| `kuma/course-demo/` | KUMA course template: Dockerfile (Java 21), `requirement.md`, the provided runner scripts |
+| `kuma/evidence/` | Committed KUMA evidence: ten official Cases, the hosted retest, local replays |
+| `docs/` | Stage 3 Codex log, KUMA Case analyses, improvements and retest |
+| `AGENTS.md` | Instructions for Codex |
+| `stage3-report.pdf`, `Stage3_Report.md` | Stage 3 evaluation report |
 | `diagrams/` | PlantUML sources for the Stage 1 diagrams |
 | `diagrams/out/` | Rendered Stage 1 diagrams (PNG, used in the report, and SVG) |
 | `diagrams/stage2/` | Diagrams updated to the implementation (sources, and renders in `out/`) |

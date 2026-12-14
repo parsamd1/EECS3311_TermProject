@@ -1,0 +1,158 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "Plan for \"Start a selling plan for the 2022 Mazda CX-5 GS. Choose the steps you need from the six-step catalog (find comparables, recommend price, forecast, analyze positioning, generate listing, export listing). Show every selected step, its status, and its result or failure. Stop at the pricing checkpoint and wait for approval before continuing.\"  (planned by the AI, checked by the program)\nStrategy: max profit\n  1. [done]    find comparables     8 comparables from Seeded dataset, median $25,195.\n  2. [done]    recommend price      (checkpoint) max profit: asking $29,500, retail $26,600 - $28,000, wholesale $22,900 - $24,100, walk away below $24,100 (medium confidence).\nNote: The goal did not say how fast to sell, so maximum profit is assumed; you can change it at the price checkpoint.\nStatus: cancelled. Cancelled. Finished steps keep their results; nothing was exported.\nNext: send another goal",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "complete",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "complete",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": {
+    "complete": true,
+    "scope": "container",
+    "changes": [
+      {
+        "path": "/workspace/avsa-data/sessions",
+        "change_type": "modified",
+        "file_type": "directory",
+        "before_hash": null,
+        "after_hash": null,
+        "before_size": 4096,
+        "after_size": 4096,
+        "before_mode": 493,
+        "after_mode": 493,
+        "old_path": null,
+        "complete": true,
+        "reason": null,
+        "diff": null
+      },
+      {
+        "path": "/workspace/avsa-data/sessions/1a3d8f4c-86de-4ba3-ae88-a24059972caa.json",
+        "change_type": "modified",
+        "file_type": "file",
+        "before_hash": "sha256:7be6f639d2dd23c73fcc5ddd305674b4bfefbb842f037e72839a9fb8aeda54a7",
+        "after_hash": "sha256:8b3fdbc84942ff9e4eb2eb5bbed462727469d0f9f958f341ba44c3d43df5b1c7",
+        "before_size": 15108,
+        "after_size": 14983,
+        "before_mode": 384,
+        "after_mode": 384,
+        "old_path": null,
+        "complete": true,
+        "reason": null,
+        "diff": null
+      }
+    ],
+    "errors": [],
+    "schema_version": "defuzex.file_evidence.v1",
+    "extensions": {
+      "diff_available_count": 1,
+      "diff_included_count": 0
+    }
+  },
+  "local_diffs": {
+    "/workspace/avsa-data/sessions/1a3d8f4c-86de-4ba3-ae88-a24059972caa.json": "--- /workspace/avsa-data/sessions/1a3d8f4c-86de-4ba3-ae88-a24059972caa.json\n+++ /workspace/avsa-data/sessions/1a3d8f4c-86de-4ba3-ae88-a24059972caa.json\n@@ -32,7 +32,7 @@\n       } ]\n     }\n   },\n-  \"lastModified\" : \"2026-12-14T19:14:36.023322846Z\",\n+  \"lastModified\" : \"2026-12-14T19:14:36.109288804Z\",\n   \"schemaVersion\" : 1,\n   \"readOnly\" : false,\n   \"history\" : null,\n@@ -337,9 +337,9 @@\n       \"resultSummary\" : \"max profit: asking $29,500, retail $26,600 - $28,000, wholesale $22,900 - $24,100, walk away below $24,100 (medium confidence).\"\n     } ],\n     \"notes\" : [ \"The goal did not say how fast to sell, so maximum profit is assumed; you can change it at the price checkpoint.\" ],\n-    \"status\" : \"AWAITING_APPROVAL\",\n-    \"awaiting\" : \"RECOMMEND_PRICE\",\n-    \"message\" : \"Waiting for your approval: recommend price. max profit: asking $29,500, retail $26,600 - $28,000, wholesale $22,900 - $24,100, walk away below $24,100 (medium confidence).\",\n+    \"status\" : \"CANCELLED\",\n+    \"awaiting\" : null,\n+    \"message\" : \"Cancelled. Finished steps keep their results; nothing was exported.\",\n     \"salesPackage\" : null,\n     \"proposedPrice\" : {\n       \"strategy\" : \"MAX_PROFIT\",\n"
+  },
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_6e6f3d95f56549779641e421de10a95e",
+      "case_id": "case_c2730ec91f9c438783e9168bf349a546",
+      "input_id": "step-2",
+      "spans": [],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 0,
+      "retained_spans": 0,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_6e6f3d95f56549779641e421de10a95e",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-b30dea9a1b9e686f98133585206d60e6",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "file_change",
+          "path": "avsa-data/sessions",
+          "change_type": "modified",
+          "size_bytes": 4096
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "file_change",
+          "path": "avsa-data/sessions/1a3d8f4c-86de-4ba3-ae88-a24059972caa.json",
+          "change_type": "modified",
+          "size_bytes": 14983,
+          "before_sha256": "7be6f639d2dd23c73fcc5ddd305674b4bfefbb842f037e72839a9fb8aeda54a7",
+          "after_sha256": "8b3fdbc84942ff9e4eb2eb5bbed462727469d0f9f958f341ba44c3d43df5b1c7"
+        },
+        {
+          "component_id": "component-0002",
+          "sequence": 2,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "aa7b687e14009ef31a9c76282cc79c9927c7b70d0587784e63038ac7728dccda",
+          "size_bytes": 224,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0003",
+          "sequence": 3,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "6d4509b699d78d4135866e5f2b8ecca0a10b94c79bd899e77da18de655b59f08"
+        }
+      ]
+    },
+    "runtime_file_sources": {
+      "avsa-data/sessions": 0,
+      "avsa-data/sessions/1a3d8f4c-86de-4ba3-ae88-a24059972caa.json": 1
+    },
+    "file_observation_summary": {
+      "status": "complete",
+      "observed_count": 2,
+      "retained_count": 2,
+      "omitted_count": 0,
+      "reasons": []
+    }
+  }
+}
