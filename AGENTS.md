@@ -1,0 +1,4 @@
+- Never print, store, or ask for API keys. Read them only from env vars.
+- Do not modify kuma/course-demo/evaluate.py, kuma/course-demo/java_session.py, or kuma/course-demo/preflight.py.
+- In eval mode, stdout carries JSON lines only; all logs go to stderr.
+- Explain your plan before editing. Keep diffs small.
