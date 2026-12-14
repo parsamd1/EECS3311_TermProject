@@ -24,3 +24,4 @@ config.local.json
 /kuma/course-demo/my-agent.jar
 /kuma/course-demo/java-example/target/
 /kuma/course-demo/results/
+/kuma/course-demo/retest-results/
