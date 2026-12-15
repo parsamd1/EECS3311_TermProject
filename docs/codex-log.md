@@ -208,7 +208,7 @@ be fixed. "No problem, go ahead" was also read as a rejection.
   - A second goal containing "stop" started a new plan.
   - "cancel" cancelled it.
   - A later "yes" got the "No plan is waiting for approval" message.
-- **Commits:** the work was committed as `a3ffdd9` (eval JAR and bundled dataset) and `dd942c3`
+- **Commits:** the work was committed as `01c8473` (eval JAR and bundled dataset) and `c134caf`
   (entry point, router and tests).
 - **Known leftover:** a goal containing "stop" or "continue", sent while a plan is paused, still
   cancels or resumes that plan.
